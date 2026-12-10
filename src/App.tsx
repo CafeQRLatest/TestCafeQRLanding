@@ -42,6 +42,7 @@ import GoogleReviewsSection from './components/GoogleReviewsSection';
 import ContactDemoSection from './components/ContactDemoSection';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import { initAnalytics, trackEvent } from './utils/analytics';
+import { USD_PLAN_PRICES, isIndiaBrowserTimezone } from './data/countries';
 
 // ── Pricing Plans ─────────────────────────────────────────────────────────────
 
@@ -129,9 +130,9 @@ const getPosLoginUrl = (): string => {
     if (hostname.includes('test') || hostname === 'localhost' || hostname === '127.0.0.1') {
       return 'https://cafe-test-qr-frontend.vercel.app/login';
     }
-    return 'https://cafeqr-frontend.pages.dev/login/';
+    return 'https://pos.cafeqr.in/login/';
   }
-  return 'https://cafeqr-frontend.pages.dev/login/';
+  return 'https://pos.cafeqr.in/login/';
 };
 
 const getBackendApiUrl = (): string => {
@@ -167,10 +168,12 @@ function getRouteSnapshot(): 'home' | 'terms' {
 function App() {
   const currentView = useSyncExternalStore(subscribeRoute, getRouteSnapshot, () => 'home');
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
-  const posLoginUrl = isClient ? getPosLoginUrl() : 'https://cafeqr-frontend.pages.dev/login/';
+  const posLoginUrl = isClient ? getPosLoginUrl() : 'https://pos.cafeqr.in/login/';
   const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
   const [checkoutPlan, setCheckoutPlan] = useState<PricingPlan | null>(null);
+  const [billingCurrencyOverride, setBillingCurrencyOverride] = useState<'INR' | 'USD' | null>(null);
+  const billingCurrency: 'INR' | 'USD' = billingCurrencyOverride ?? (isClient && !isIndiaBrowserTimezone() ? 'USD' : 'INR');
 
   // POS V2 Settle Order & Print Simulation State
   const [showSettleModal, setShowSettleModal] = useState<boolean>(false);
@@ -391,6 +394,30 @@ function App() {
             <p className="mt-4 text-zinc-600 text-lg font-medium">
               Everything included. No hidden fees. No module upsells.
             </p>
+            <div className="inline-flex items-center p-1 bg-white/80 backdrop-blur-md border border-zinc-200 rounded-full mt-6 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setBillingCurrencyOverride('INR')}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  billingCurrency === 'INR'
+                    ? 'bg-zinc-900 text-white shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                India (INR ₹)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBillingCurrencyOverride('USD')}
+                className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                  billingCurrency === 'USD'
+                    ? 'bg-primary text-white shadow-xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                International (USD $)
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
@@ -463,13 +490,31 @@ function App() {
 
                 {/* Price */}
                 <div className="flex items-baseline gap-2 mb-6">
-                  <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
-                    ₹{plan.price.toLocaleString('en-IN')}
-                  </span>
-                  {plan.originalPrice && (
-                    <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-500' : 'text-zinc-400'}`}>
-                      ₹{plan.originalPrice.toLocaleString('en-IN')}
-                    </span>
+                  {billingCurrency === 'USD' ? (
+                    <>
+                      <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
+                        ${(USD_PLAN_PRICES[plan.id]?.price ?? 32)}
+                      </span>
+                      <span className={`text-xs font-bold uppercase ${plan.highlight ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                        USD
+                      </span>
+                      {USD_PLAN_PRICES[plan.id]?.originalPrice && (
+                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                          ${USD_PLAN_PRICES[plan.id]?.originalPrice}
+                        </span>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
+                        ₹{plan.price.toLocaleString('en-IN')}
+                      </span>
+                      {plan.originalPrice && (
+                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                          ₹{plan.originalPrice.toLocaleString('en-IN')}
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
 
@@ -1144,7 +1189,7 @@ function App() {
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-zinc-500">
               <span>© {new Date().getFullYear()} Cafe QR. All rights reserved.</span>
               <span className="text-zinc-300 hidden sm:inline">•</span>
-              <span className="text-zinc-400">Made for Growing Businesses in India</span>
+              <span className="text-zinc-400">Built for Hospitality &amp; Retail Worldwide</span>
             </div>
           </div>
         </div>
@@ -1159,6 +1204,7 @@ function App() {
           plan={checkoutPlan}
           onClose={() => setCheckoutPlan(null)}
           backendApiUrl={backendApiUrl}
+          preferredCurrency={billingCurrency}
         />
       )}
 

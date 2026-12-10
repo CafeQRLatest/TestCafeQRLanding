@@ -54,8 +54,9 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
       setError('Please enter your business or restaurant name.');
       return;
     }
-    if (!cleanPhone || cleanPhone.length < 10) {
-      setError('Please enter a valid 10-digit mobile number.');
+    const cleanPhoneDigits = cleanPhone.replace(/[^0-9]/g, '');
+    if (!cleanPhone || cleanPhoneDigits.length < 7 || cleanPhoneDigits.length > 15) {
+      setError('Please enter a valid mobile number (include country code if outside India).');
       return;
     }
     if (!cleanCity) {
@@ -175,7 +176,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Doorstep delivery across India in 3–5 business days</span>
+                <span>Doorstep delivery across India (3–5 days) & worldwide onboarding</span>
               </div>
             </div>
 
@@ -323,7 +324,7 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                           required
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="e.g. 9876543210"
+                          placeholder="e.g. +960 7332764 or 9876543210"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
@@ -331,14 +332,14 @@ export default function ContactDemoSection({ backendApiUrl, posLoginUrl = 'https
                       {/* City Field */}
                       <div>
                         <label className="block text-xs font-bold text-zinc-700 mb-1">
-                          City / Town <span className="text-rose-500">*</span>
+                          City / Location <span className="text-rose-500">*</span>
                         </label>
                         <input
                           type="text"
                           required
                           value={city}
                           onChange={(e) => setCity(e.target.value)}
-                          placeholder="e.g. Thrissur, Kerala"
+                          placeholder="e.g. Male, Maldives or Thrissur, Kerala"
                           className="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-medium"
                         />
                       </div>
