@@ -1004,6 +1004,24 @@ function App() {
                 </li>
                 <li>
                   <a
+                    href="/pos-for-tea-stalls-chai-cafes/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <Coffee className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>Tea Stalls & Chai Cafes</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/pos-for-cloud-kitchens/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <ShoppingBag className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>Cloud Kitchens</span>
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/pos-for-bakeries/"
                     className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
                   >
@@ -1013,20 +1031,29 @@ function App() {
                 </li>
                 <li>
                   <a
+                    href="/pos-for-ice-cream-dessert-parlors/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>Ice Cream & Dessert Parlors</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/pos-for-pizzerias/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <UtensilsCrossed className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>Pizzerias & Italian Cafes</span>
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/pos-for-food-trucks/"
                     className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
                   >
                     <Truck className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
                     <span>Food Trucks & Kiosks</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#pricing"
-                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
-                    <span>Retail & Specialty Billing</span>
                   </a>
                 </li>
               </ul>
@@ -1177,6 +1204,24 @@ function App() {
                   </a>
                 </li>
               </ul>
+            </div>
+          </div>
+
+          {/* Regional & Global City Hubs (Direct 1-Click SEO Indexation) */}
+          <div className="py-6 border-b border-zinc-200/70 text-left">
+            <h4 className="text-[11px] font-bold text-zinc-900 uppercase tracking-wider mb-3">
+              Regional &amp; Global City POS Hubs
+            </h4>
+            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-zinc-600">
+              <a href="/pos-billing-software-kochi/" className="hover:text-primary transition-colors">Kochi &amp; Kerala</a>
+              <a href="/pos-billing-software-bangalore/" className="hover:text-primary transition-colors">Bangalore</a>
+              <a href="/pos-billing-software-calicut/" className="hover:text-primary transition-colors">Calicut (Kozhikode)</a>
+              <a href="/pos-billing-software-mumbai/" className="hover:text-primary transition-colors">Mumbai</a>
+              <a href="/pos-billing-software-chennai/" className="hover:text-primary transition-colors">Chennai</a>
+              <a href="/pos-billing-software-hyderabad/" className="hover:text-primary transition-colors">Hyderabad</a>
+              <a href="/pos-billing-software-delhi/" className="hover:text-primary transition-colors">Delhi NCR</a>
+              <a href="/pos-billing-software-pune/" className="hover:text-primary transition-colors">Pune</a>
+              <a href="/pos-billing-software-dubai/" className="hover:text-primary transition-colors">Dubai &amp; UAE</a>
             </div>
           </div>
 
