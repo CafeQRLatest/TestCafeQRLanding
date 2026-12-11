@@ -39,7 +39,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!pos-for-|pos-billing-software-|bluetooth-thermal-printer-billing|blog|vs|compare).*)",
+      "source": "/((?!pos-for-|pos-billing-software-|bluetooth-thermal-printer-billing|blog|vs|compare|tools).*)",
       "destination": "/index.html"
     }
   ]

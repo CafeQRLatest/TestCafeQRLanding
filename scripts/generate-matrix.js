@@ -13,10 +13,10 @@ const niches = [
     slug: 'pos-for-tea-stalls-chai-cafes',
     name: 'Tea Stalls & Chai Cafes',
     badge: 'HIGH-SPEED CHAI & SNACK BILLING',
-    title: 'POS Billing Machine & Printer for Tea Stalls | CafeQR',
-    metaTitle: 'Best POS Billing Machine for Chai Shops & Tea Stalls | CafeQR',
-    metaDescription: 'Fast 2-second counter billing & Bluetooth printer for tea stalls and chai cafes. Dynamic UPI QR on bill, 100% offline billing. Complete kit at ₹4,999.',
-    keywords: 'tea stall billing machine, chai cafe POS software, tea counter printer, fast billing machine for tea shop, CafeQR tea stall',
+    title: 'Tea Shop Billing Machine & Chai POS Kit | CafeQR',
+    metaTitle: 'Best Tea Shop Billing Machine & Chai Stall POS | CafeQR',
+    metaDescription: 'Fast 2-second billing machine for tea shops & chai cafes with Bluetooth printer, dynamic UPI QR & 100% offline safeguard. Complete kit at ₹4,999.',
+    keywords: 'tea shop billing machine, billing machine for tea shop, tea stall billing machine, chai cafe POS software, CafeQR tea stall',
     heroSubtitle: 'Tired of slow pen-and-paper billing or lost cash during morning tea rush? CafeQR gives you a complete 58mm Bluetooth printer + software kit for ₹4,999. Print a tea bill in just 2 seconds.',
     receiptHeader: 'ROYAL CHAI & SNACK POINT',
     receiptSub: 'Chai Counter • Token Station',
@@ -950,7 +950,7 @@ function generateCustomPageHtml(item, isCity) {
   </main>
 
   <footer>
-    <p>&copy; 2026 CafeQR. All rights reserved. • <a href="https://www.cafeqr.in/">Visit Homepage</a> • <a href="https://www.cafeqr.in/compare/">Compare POS Alternatives</a></p>
+    <p>&copy; 2026 CafeQR. All rights reserved. • <a href="https://www.cafeqr.in/">Visit Homepage</a> • <a href="/compare/small-business-pos/">Compare POS Systems</a> • <a href="/tools/aggregator-commission-calculator/">0% Commission Calculator</a> • <a href="/tools/gst-vat-bill-generator/">Free Bill Maker</a></p>
   </footer>
 
 </body>

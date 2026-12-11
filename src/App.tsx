@@ -345,6 +345,20 @@ function App() {
               See Pricing & Kits
             </a>
           </motion.div>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-500 pointer-events-auto">
+            <a href="/compare/small-business-pos/" className="hover:text-primary transition-colors underline decoration-zinc-300 underline-offset-4">
+              Compare POS Systems
+            </a>
+            <span className="text-zinc-300">•</span>
+            <a href="/tools/aggregator-commission-calculator/" className="hover:text-primary transition-colors underline decoration-zinc-300 underline-offset-4">
+              0% Commission Savings Calculator
+            </a>
+            <span className="text-zinc-300">•</span>
+            <a href="/tools/gst-vat-bill-generator/" className="hover:text-primary transition-colors underline decoration-zinc-300 underline-offset-4">
+              Free Thermal Bill Maker
+            </a>
+          </div>
         </div>
       </section>
 
@@ -1130,6 +1144,33 @@ function App() {
                 </li>
                 <li>
                   <a
+                    href="/compare/small-business-pos/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>Small Business POS Comparison</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/tools/aggregator-commission-calculator/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <ArrowRightLeft className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>0% Commission Calculator</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/tools/gst-vat-bill-generator/"
+                    className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
+                  >
+                    <Receipt className="w-3.5 h-3.5 text-zinc-400 group-hover:text-primary transition-colors shrink-0" />
+                    <span>Free Thermal Bill Maker</span>
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="/compare/"
                     className="group flex items-center gap-2 text-zinc-600 hover:text-primary transition-colors"
                   >
@@ -1208,20 +1249,42 @@ function App() {
           </div>
 
           {/* Regional & Global City Hubs (Direct 1-Click SEO Indexation) */}
-          <div className="py-6 border-b border-zinc-200/70 text-left">
-            <h4 className="text-[11px] font-bold text-zinc-900 uppercase tracking-wider mb-3">
-              Regional &amp; Global City POS Hubs
-            </h4>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-zinc-600">
-              <a href="/pos-billing-software-kochi/" className="hover:text-primary transition-colors">Kochi &amp; Kerala</a>
-              <a href="/pos-billing-software-bangalore/" className="hover:text-primary transition-colors">Bangalore</a>
-              <a href="/pos-billing-software-calicut/" className="hover:text-primary transition-colors">Calicut (Kozhikode)</a>
-              <a href="/pos-billing-software-mumbai/" className="hover:text-primary transition-colors">Mumbai</a>
-              <a href="/pos-billing-software-chennai/" className="hover:text-primary transition-colors">Chennai</a>
-              <a href="/pos-billing-software-hyderabad/" className="hover:text-primary transition-colors">Hyderabad</a>
-              <a href="/pos-billing-software-delhi/" className="hover:text-primary transition-colors">Delhi NCR</a>
-              <a href="/pos-billing-software-pune/" className="hover:text-primary transition-colors">Pune</a>
-              <a href="/pos-billing-software-dubai/" className="hover:text-primary transition-colors">Dubai &amp; UAE</a>
+          <div className="py-6 border-b border-zinc-200/70 text-left space-y-4">
+            <div>
+              <h4 className="text-[11px] font-bold text-zinc-900 uppercase tracking-wider mb-2.5">
+                Regional &amp; Global Country POS Hubs
+              </h4>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-zinc-600">
+                <a href="/pos-billing-software-uk/" className="hover:text-primary transition-colors">United Kingdom</a>
+                <a href="/pos-billing-software-usa/" className="hover:text-primary transition-colors">United States</a>
+                <a href="/pos-billing-software-dubai/" className="hover:text-primary transition-colors">Dubai &amp; UAE</a>
+                <a href="/pos-billing-software-singapore/" className="hover:text-primary transition-colors">Singapore</a>
+                <a href="/pos-billing-software-malaysia/" className="hover:text-primary transition-colors">Malaysia</a>
+                <a href="/pos-billing-software-saudi-arabia/" className="hover:text-primary transition-colors">Saudi Arabia</a>
+                <a href="/pos-billing-software-kochi/" className="hover:text-primary transition-colors">Kochi &amp; Kerala</a>
+                <a href="/pos-billing-software-bangalore/" className="hover:text-primary transition-colors">Bangalore</a>
+                <a href="/pos-billing-software-calicut/" className="hover:text-primary transition-colors">Calicut (Kozhikode)</a>
+                <a href="/pos-billing-software-mumbai/" className="hover:text-primary transition-colors">Mumbai</a>
+                <a href="/pos-billing-software-chennai/" className="hover:text-primary transition-colors">Chennai</a>
+                <a href="/pos-billing-software-hyderabad/" className="hover:text-primary transition-colors">Hyderabad</a>
+                <a href="/pos-billing-software-delhi/" className="hover:text-primary transition-colors">Delhi NCR</a>
+                <a href="/pos-billing-software-pune/" className="hover:text-primary transition-colors">Pune</a>
+              </div>
+            </div>
+            <div>
+              <h4 className="text-[11px] font-bold text-zinc-900 uppercase tracking-wider mb-2.5">
+                Global &amp; Indian POS Alternatives
+              </h4>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-zinc-600">
+                <a href="/compare/small-business-pos/" className="hover:text-primary transition-colors">Small Business POS Guide</a>
+                <a href="/vs/loyverse/" className="hover:text-primary transition-colors">CafeQR vs Loyverse</a>
+                <a href="/vs/square/" className="hover:text-primary transition-colors">CafeQR vs Square</a>
+                <a href="/vs/toast/" className="hover:text-primary transition-colors">CafeQR vs Toast</a>
+                <a href="/vs/dotpe/" className="hover:text-primary transition-colors">CafeQR vs DotPe</a>
+                <a href="/vs/petpooja/" className="hover:text-primary transition-colors">CafeQR vs Petpooja</a>
+                <a href="/vs/vyapar/" className="hover:text-primary transition-colors">CafeQR vs Vyapar</a>
+                <a href="/vs/posist/" className="hover:text-primary transition-colors">CafeQR vs Posist</a>
+              </div>
             </div>
           </div>
 
