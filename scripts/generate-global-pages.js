@@ -975,127 +975,6 @@ function buildTools() {
           })();
         </script>`,
     },
-    {
-      slug: 'tools/gst-vat-bill-generator',
-      title: 'Free Thermal Bill & GST/VAT Invoice Maker | CafeQR',
-      description: 'Free 58mm and 80mm cafe thermal receipt and GST/VAT bill maker. Preview tax splits, print sample checks and automate billing with CafeQR.',
-      keywords: 'free restaurant bill generator, cafe receipt maker online, gst thermal bill format, vat restaurant invoice template, coffee shop bill preview',
-      badge: 'Free Live Bill Previewer',
-      h1: 'Free Cafe & Restaurant Thermal Bill + GST/VAT Generator',
-      subtitle: 'Customize a real 58mm/80mm cafe thermal receipt with GST, UAE/UK/KSA VAT, or US sales tax in seconds — preview and print test bills free before automating at your counter.',
-      bannerText: 'Want this thermal bill printed automatically in <strong>2 seconds</strong> over Bluetooth? Start CafeQR POS.',
-      bannerCtaText: 'Automate Counter Bills',
-      primaryCtaText: 'Get Auto Thermal Printing',
-      waMessage: 'Hi CafeQR! I tested the Thermal Bill Generator and want automated Bluetooth receipt printing.',
-      faqs: [
-        { q: 'Can I customize GST, VAT, or Sales Tax percentages on thermal bills?', a: 'Yes! Both this free preview generator and the full CafeQR POS app support 5% Indian GST (2.5% CGST + 2.5% SGST), 5% UAE FTA VAT, 15% KSA VAT, 20% UK VAT, or US municipal sales taxes.' },
-        { q: 'How do I print thermal receipts wirelessly from an Android phone?', a: 'Pair any standard 58mm or 80mm ESC/POS Bluetooth thermal printer with CafeQR POS on Android, iPad, or Windows — zero manual typing needed.' },
-      ],
-      mainSectionsHtml: `
-        <div class="card" style="margin-bottom:2.5rem;">
-          <div class="grid-2" style="margin-bottom:0; align-items:start;">
-            <div style="display:grid; gap:0.85rem;">
-              <label style="display:grid; gap:0.3rem; font-weight:700; font-size:0.88rem;">
-                Cafe / Restaurant Name
-                <input id="bill-shop" type="text" value="Aroma Brew & Roasters" style="padding:0.65rem; border:1px solid #CBD5E1; border-radius:8px; font-weight:600;">
-              </label>
-              <label style="display:grid; gap:0.3rem; font-weight:700; font-size:0.88rem;">
-                Address &amp; Tax ID (GSTIN / TRN / VAT)
-                <input id="bill-sub" type="text" value="GSTIN: 32ABCDE1234F1Z5 • Kochi" style="padding:0.65rem; border:1px solid #CBD5E1; border-radius:8px;">
-              </label>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
-                <label style="display:grid; gap:0.3rem; font-weight:700; font-size:0.88rem;">
-                  Currency Symbol
-                  <select id="bill-cur" style="padding:0.65rem; border:1px solid #CBD5E1; border-radius:8px; font-weight:600;">
-                    <option value="₹">INR (₹)</option>
-                    <option value="$">USD ($)</option>
-                    <option value="£">GBP (£)</option>
-                    <option value="AED ">AED</option>
-                    <option value="S$">SGD (S$)</option>
-                    <option value="RM ">MYR (RM)</option>
-                  </select>
-                </label>
-                <label style="display:grid; gap:0.3rem; font-weight:700; font-size:0.88rem;">
-                  Tax Rate (%)
-                  <input id="bill-tax" type="number" min="0" max="30" step="0.5" value="5" style="padding:0.65rem; border:1px solid #CBD5E1; border-radius:8px;">
-                </label>
-              </div>
-              <label style="display:grid; gap:0.3rem; font-weight:700; font-size:0.88rem;">
-                Menu Items (Format: Qty x Item = LineTotal)
-                <textarea id="bill-items" rows="4" style="padding:0.65rem; border:1px solid #CBD5E1; border-radius:8px; font-family:monospace;">2x Cappuccino = 320
-1x Chicken Club Sandwich = 240
-1x Belgian Chocolate Brownie = 140</textarea>
-              </label>
-              <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-                <button id="print-bill-btn" type="button" class="btn-secondary" style="border:none; cursor:pointer; font-size:0.88rem; padding:0.75rem 1.2rem;">🖨️ Print / Save PDF Bill</button>
-                <a href="/#pricing" class="btn-header" style="padding:0.75rem 1.2rem;">Automate with CafeQR POS ($32/yr)</a>
-              </div>
-            </div>
-
-            <div>
-              <div id="live-receipt" class="receipt-box">
-                <div class="r-head">
-                  <strong id="pv-shop" style="font-size:1rem;">AROMA BREW &amp; ROASTERS</strong><br>
-                  <span id="pv-sub" style="color:#64748B; font-size:0.76rem;">GSTIN: 32ABCDE1234F1Z5 • Kochi</span><br>
-                  <span style="color:#64748B; font-size:0.74rem;">BILL #1048 • 58MM ESC/POS PREVIEW</span>
-                </div>
-                <div id="pv-lines"></div>
-                <div class="r-row" style="margin-top:0.65rem; color:#475569;"><span>Subtotal</span><span id="pv-subtot">₹700.00</span></div>
-                <div class="r-row" style="color:#475569;"><span id="pv-tax-lbl">Tax (5%)</span><span id="pv-tax">₹35.00</span></div>
-                <div class="r-row r-total"><span>GRAND TOTAL</span><span id="pv-grand">₹735.00</span></div>
-                <div class="r-badge">Instant Thermal Print • 0% Commission</div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <script>
-          (function () {
-            const ids = ['bill-shop', 'bill-sub', 'bill-cur', 'bill-tax', 'bill-items'];
-            function updateReceipt() {
-              const shop = (document.getElementById('bill-shop').value || 'CAFE').toUpperCase();
-              const sub = document.getElementById('bill-sub').value || '';
-              const cur = document.getElementById('bill-cur').value || '₹';
-              const taxPct = Math.max(0, Number(document.getElementById('bill-tax').value) || 0);
-              const rawLines = (document.getElementById('bill-items').value || '').split('\\n');
-
-              document.getElementById('pv-shop').textContent = shop;
-              document.getElementById('pv-sub').textContent = sub;
-              document.getElementById('pv-tax-lbl').textContent = 'Tax (' + taxPct + '%)';
-
-              const linesEl = document.getElementById('pv-lines');
-              linesEl.innerHTML = '';
-              let subtotal = 0;
-              for (const line of rawLines) {
-                const trimmed = line.trim();
-                if (!trimmed) continue;
-                const parts = trimmed.split('=');
-                const label = parts[0].trim();
-                const val = Number((parts[1] || '0').replace(/[^0-9.]/g, '')) || 0;
-                subtotal += val;
-                const row = document.createElement('div');
-                row.className = 'r-row';
-                const left = document.createElement('span');
-                left.textContent = label;
-                const right = document.createElement('strong');
-                right.textContent = cur + val.toFixed(2);
-                row.appendChild(left);
-                row.appendChild(right);
-                linesEl.appendChild(row);
-              }
-
-              const taxAmt = subtotal * (taxPct / 100);
-              const grand = subtotal + taxAmt;
-              document.getElementById('pv-subtot').textContent = cur + subtotal.toFixed(2);
-              document.getElementById('pv-tax').textContent = cur + taxAmt.toFixed(2);
-              document.getElementById('pv-grand').textContent = cur + grand.toFixed(2);
-            }
-
-            ids.forEach((id) => document.getElementById(id).addEventListener('input', updateReceipt));
-            document.getElementById('print-bill-btn').addEventListener('click', () => window.print());
-            updateReceipt();
-          })();
-        </script>`,
-    },
   ];
 }
 
@@ -1265,6 +1144,13 @@ function run() {
     console.log(`✓ Generated ${t.slug}/index.html (title=${t.title.length}, desc=${t.description.length})`);
     generatedEntries.push({ slug: t.slug, label: t.h1, description: t.description, priority: '0.90' });
   }
+
+  generatedEntries.push({
+    slug: 'tools/gst-vat-bill-generator',
+    label: 'Free GST, VAT & Tax Invoice PDF Maker',
+    description: 'Create and download free international standard GST, VAT & commercial tax invoice PDFs with logo upload, HSN codes & CGST/SGST splits.',
+    priority: '0.90',
+  });
 
   syncSitemapAndLlms(generatedEntries);
 }
