@@ -58,15 +58,15 @@ const pricingPlans: PricingPlan[] = [
     name: 'Starter Kit',
     price: 4999,
     originalPrice: 5998,
-    printer: 'Hoin 58mm Bluetooth Printer',
+    printer: '58mm Bluetooth + LAN / USB Printer',
     printerSize: '2-inch',
     bestFor: 'Tea shops, juice stalls, food carts',
     features: [
-      'Portable 58mm Bluetooth Printer',
-      'CafeQR POS — 1 Year Core License',
-      'Billing, QR Ordering & Reports',
+      'Portable 58mm Bluetooth + LAN / USB Printer',
+      '1-yr Base Plan (Billing, QR Menu & Delivery)',
       'Free menu setup & onboarding',
-      'Optional ERP add-ons available',
+      'Year 2+ renewal just ₹999/year',
+      'Pay-only-for-what-you-need add-ons',
     ],
   },
   {
@@ -74,30 +74,30 @@ const pricingPlans: PricingPlan[] = [
     name: 'Pro Kit',
     price: 7999,
     originalPrice: 8898,
-    printer: 'SHREYANS 80mm Bluetooth Printer',
+    printer: '80mm Bluetooth + LAN / USB Printer',
     printerSize: '3-inch',
     badge: 'MOST POPULAR',
     bestFor: 'Restaurants, cafes, bakeries, grocery stores',
     highlight: true,
     features: [
-      'Professional 80mm Bluetooth Printer',
-      'CafeQR POS — 1 Year Core License',
-      'Billing, QR Ordering & Reports',
+      'Professional 80mm Bluetooth + LAN / USB Printer',
+      '1-yr Base Plan (Billing, QR Menu & Delivery)',
       'Free menu setup & onboarding',
-      'Priority support & ERP add-on options',
+      'Year 2+ renewal just ₹999/year',
+      'Priority support & bolt-on modules',
     ],
   },
   {
     id: 'SOFTWARE_ONLY',
     name: 'Software Only',
     price: 2499,
-    bestFor: 'Already have a Bluetooth printer?',
+    bestFor: 'Already have a printer or phone/PC?',
     features: [
-      'CafeQR POS — 1 Year Core License',
-      'Billing, QR Ordering & Reports',
+      '1-yr Base Plan (Billing, QR Menu & Delivery)',
+      'Advanced Billing & Digital Menus',
       'Free menu setup & onboarding',
-      'Standard renewal at ₹999/year',
-      'Optional ERP add-ons available',
+      'Year 2+ renewal just ₹999/year',
+      'Pay-only-for-what-you-need add-ons',
     ],
   },
 ];
@@ -106,7 +106,7 @@ const pricingPlans: PricingPlan[] = [
 
 const features = [
   { icon: Smartphone, title: 'Works on Any Device', desc: 'Android tablets, phones, or desktop browsers — your POS runs everywhere.', color: 'bg-blue-50 text-blue-600 border-blue-100/50' },
-  { icon: Printer, title: 'Bluetooth Printing', desc: 'Print receipts instantly via any Bluetooth thermal printer.', color: 'bg-emerald-50 text-emerald-600 border-emerald-100/50' },
+  { icon: Printer, title: 'Thermal Printing (BT / LAN / USB)', desc: 'Print receipts instantly via Bluetooth, LAN, or USB thermal printers.', color: 'bg-emerald-50 text-emerald-600 border-emerald-100/50' },
   { icon: BarChart3, title: 'Sales & Reports', desc: 'Daily, weekly, monthly sales analytics with export to Excel.', color: 'bg-violet-50 text-violet-600 border-violet-100/50' },
   { icon: UtensilsCrossed, title: 'Kitchen Display (KOT)', desc: 'Orders go straight to the kitchen screen — no more paper tickets.', color: 'bg-rose-50 text-rose-600 border-rose-100/50' },
   { icon: Truck, title: 'Online Delivery', desc: 'Accept delivery orders with your own branded customer website.', color: 'bg-amber-50 text-amber-600 border-amber-100/50' },
@@ -158,13 +158,21 @@ function getRouteSnapshot(): 'home' | 'terms' {
   return hash === '#terms' || path === '/terms' ? 'terms' : 'home';
 }
 
+function getPayPlanFromSearch(): PricingPlan | null {
+  if (typeof window === 'undefined') return null;
+  const payParam = new URLSearchParams(window.location.search).get('pay')?.trim().toUpperCase();
+  if (!payParam) return null;
+  return pricingPlans.find((p) => p.id === payParam) ?? null;
+}
+
 function App() {
   const currentView = useSyncExternalStore(subscribeRoute, getRouteSnapshot, () => 'home');
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
   const posLoginUrl = isClient ? getPosLoginUrl() : 'https://pos.cafeqr.in/login/';
   const backendApiUrl = isClient ? getBackendApiUrl() : 'https://app.cafeqr.in';
   const [activeApp, setActiveApp] = useState<'pos' | 'delivery'>('pos');
-  const [checkoutPlan, setCheckoutPlan] = useState<PricingPlan | null>(null);
+  const [selectedCheckoutPlan, setSelectedCheckoutPlan] = useState<PricingPlan | null | undefined>(undefined);
+  const checkoutPlan = selectedCheckoutPlan !== undefined ? selectedCheckoutPlan : (isClient ? getPayPlanFromSearch() : null);
   const [billingCurrencyOverride, setBillingCurrencyOverride] = useState<'INR' | 'USD' | null>(null);
   const billingCurrency: 'INR' | 'USD' = billingCurrencyOverride ?? (isClient && !isIndiaBrowserTimezone() ? 'USD' : 'INR');
 
@@ -193,6 +201,19 @@ function App() {
 
   useEffect(() => {
     initAnalytics();
+    const deepLinkPlan = getPayPlanFromSearch();
+    if (deepLinkPlan) {
+      const initialCurrency = isIndiaBrowserTimezone() ? 'INR' : 'USD';
+      const activePrice = initialCurrency === 'USD'
+        ? (USD_PLAN_PRICES[deepLinkPlan.id]?.price ?? deepLinkPlan.price)
+        : deepLinkPlan.price;
+      trackEvent('pricing_plan_selected', {
+        plan_id: deepLinkPlan.id,
+        price: activePrice,
+        currency: initialCurrency,
+        source: 'deep_link',
+      });
+    }
   }, []);
 
   // Initialize Lenis Smooth Scroll
@@ -249,7 +270,10 @@ function App() {
       {/* Navigation */}
       <nav className="sticky top-0 left-0 right-0 z-50 flex justify-between items-center p-4 lg:px-8 bg-white/75 backdrop-blur-2xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
         <div className="flex items-center gap-3">
-          <img src="/logo.png" alt="Cafe QR Logo" className="w-10 h-10 object-contain rounded-md" />
+          <picture>
+            <source srcSet="/logo-sm.webp" type="image/webp" />
+            <img src="/logo.png" alt="Cafe QR Logo" width={40} height={39} className="w-10 h-10 object-contain rounded-md" />
+          </picture>
           <span className="text-xl font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
         </div>
 
@@ -282,6 +306,9 @@ function App() {
         </div>
       </nav>
 
+      {/* ── Main Content ───────────────────────────────────────────── */}
+      <main>
+
       {/* ── Hero Section ───────────────────────────────────────────── */}
       <section className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-12 pb-16">
         <div className="relative z-10 text-center max-w-4xl mx-auto pointer-events-none select-none flex flex-col items-center">
@@ -294,7 +321,7 @@ function App() {
             className="mb-6 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-white/50 shadow-sm rounded-full text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5"
           >
             <Sparkles className="w-3.5 h-3.5 text-primary fill-primary" />
-            <span>Complete POS Kit — Software + Printer</span>
+            <span>Billing, QR Menu &amp; Delivery — Cafes, Bakeries &amp; Retail</span>
           </motion.div>
 
           <motion.h1
@@ -313,7 +340,7 @@ function App() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="mt-6 text-lg sm:text-xl md:text-2xl text-zinc-600 max-w-2xl mx-auto leading-relaxed drop-shadow-sm"
           >
-            Get a ready-to-use POS system with a Bluetooth printer. All features included — billing, inventory, KOT, delivery, CRM, and more.
+            Integrated billing, QR ordering, digital menus &amp; delivery on your phone or PC — from ₹2,499 Yr-1 (₹999/yr renewal). Pay only for extra ERP modules if needed.
           </motion.p>
 
           <motion.div
@@ -325,7 +352,7 @@ function App() {
             <a
               href="#contact-demo"
               onClick={() => trackEvent('cta_demo_click', { location: 'hero' })}
-              className="w-full sm:w-auto px-7 py-4 bg-primary hover:bg-orange-600 text-white rounded-full font-bold flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/35 transition-all text-sm cursor-pointer"
+              className="w-full sm:w-auto px-7 py-4 bg-primary hover:bg-orange-800 text-white rounded-full font-bold flex items-center justify-center gap-2 shadow-xl shadow-orange-500/25 hover:shadow-orange-500/35 transition-all text-sm cursor-pointer"
             >
               <span>Request Free Live Demo</span>
               <ChevronRight className="w-4 h-4" />
@@ -339,16 +366,16 @@ function App() {
             </a>
           </motion.div>
 
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-500 pointer-events-auto">
-            <a href="/compare/small-business-pos/" className="hover:text-primary transition-colors underline decoration-zinc-300 underline-offset-4">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs font-semibold text-zinc-600 pointer-events-auto">
+            <a href="/compare/small-business-pos/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
               Compare POS Systems
             </a>
-            <span className="text-zinc-300">•</span>
-            <a href="/tools/aggregator-commission-calculator/" className="hover:text-primary transition-colors underline decoration-zinc-300 underline-offset-4">
+            <span className="text-zinc-400" aria-hidden="true">•</span>
+            <a href="/tools/aggregator-commission-calculator/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
               0% Commission Savings Calculator
             </a>
-            <span className="text-zinc-300">•</span>
-            <a href="/tools/gst-vat-bill-generator/" className="hover:text-primary transition-colors underline decoration-zinc-300 underline-offset-4">
+            <span className="text-zinc-400" aria-hidden="true">•</span>
+            <a href="/tools/gst-vat-bill-generator/" className="hover:text-primary transition-colors underline decoration-zinc-400 underline-offset-4">
               Free Thermal Bill Maker
             </a>
           </div>
@@ -399,7 +426,7 @@ function App() {
               Simple, Transparent Pricing
             </h2>
             <p className="mt-4 text-zinc-600 text-lg font-medium">
-              Everything included. No hidden fees. No module upsells.
+              Pay only for what you need. Core billing, QR menu &amp; delivery included — Year 2+ renewal just ₹999/yr.
             </p>
             <div className="inline-flex items-center p-1 bg-white/80 backdrop-blur-md border border-zinc-200 rounded-full mt-6 shadow-xs">
               <button
@@ -450,40 +477,53 @@ function App() {
                 {/* Printer Image */}
                 {plan.printer ? (
                   <div className={`h-48 rounded-2xl flex items-center justify-center mb-6 overflow-hidden ${plan.highlight ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-                    <img
-                      src={plan.printerSize === '2-inch' ? '/printer-2inch.png' : '/printer-3inch.png'}
-                      alt={plan.printer}
-                      className="h-36 object-contain drop-shadow-lg"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLElement).style.display = 'none';
-                        const parent = (e.currentTarget as HTMLElement).parentElement;
-                        if (parent && !parent.querySelector('.printer-fallback')) {
-                          const div = document.createElement('div');
-                          div.className = 'printer-fallback flex flex-col items-center justify-center text-center p-4';
-                          div.innerHTML = `<span class="text-xs font-bold ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}">${plan.printer}</span>`;
-                          parent.appendChild(div);
-                        }
-                      }}
-                    />
+                    <picture>
+                      <source
+                        srcSet={plan.printerSize === '2-inch' ? '/printer-2inch.webp' : '/printer-3inch.webp'}
+                        type="image/webp"
+                      />
+                      <img
+                        src={plan.printerSize === '2-inch' ? '/printer-2inch.png' : '/printer-3inch.png'}
+                        alt={plan.printer}
+                        width={plan.printerSize === '2-inch' ? 163 : 144}
+                        height={144}
+                        className="h-36 w-auto object-contain drop-shadow-lg"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = 'none';
+                          const parent = (e.currentTarget as HTMLElement).parentElement?.parentElement;
+                          if (parent && !parent.querySelector('.printer-fallback')) {
+                            const div = document.createElement('div');
+                            div.className = 'printer-fallback flex flex-col items-center justify-center text-center p-4';
+                            div.innerHTML = `<span class="text-xs font-bold ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}">${plan.printer}</span>`;
+                            parent.appendChild(div);
+                          }
+                        }}
+                      />
+                    </picture>
                   </div>
                 ) : (
                   <div className={`h-48 rounded-2xl flex flex-col items-center justify-center mb-6 overflow-hidden ${plan.highlight ? 'bg-zinc-800/50' : 'bg-zinc-50'}`}>
-                    <img
-                      src="/software-license.png"
-                      alt="Software License"
-                      className="h-28 object-contain drop-shadow-lg mb-2"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLElement).style.display = 'none';
-                        const parent = (e.currentTarget as HTMLElement).parentElement;
-                        if (parent && !parent.querySelector('.software-fallback')) {
-                          const div = document.createElement('div');
-                          div.className = 'software-fallback flex flex-col items-center justify-center text-center';
-                          div.innerHTML = `<span class="text-xs font-bold text-zinc-400">Software License Only</span>`;
-                          parent.insertBefore(div, parent.firstChild);
-                        }
-                      }}
-                    />
-                    <span className={`text-xs font-bold ${plan.highlight ? 'text-zinc-400' : 'text-zinc-400'}`}>Software License Only</span>
+                    <picture>
+                      <source srcSet="/software-license.webp" type="image/webp" />
+                      <img
+                        src="/software-license.png"
+                        alt="Software License"
+                        width={112}
+                        height={112}
+                        className="h-28 w-28 object-contain drop-shadow-lg mb-2"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = 'none';
+                          const parent = (e.currentTarget as HTMLElement).parentElement?.parentElement;
+                          if (parent && !parent.querySelector('.software-fallback')) {
+                            const div = document.createElement('div');
+                            div.className = 'software-fallback flex flex-col items-center justify-center text-center';
+                            div.innerHTML = `<span class="text-xs font-bold text-zinc-600">Software License Only</span>`;
+                            parent.insertBefore(div, parent.firstChild);
+                          }
+                        }}
+                      />
+                    </picture>
+                    <span className={`text-xs font-bold ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>Software License Only</span>
                   </div>
                 )}
 
@@ -491,7 +531,7 @@ function App() {
                 <h3 className={`text-xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
                   {plan.name}
                 </h3>
-                <p className={`text-xs mt-1 mb-4 ${plan.highlight ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                <p className={`text-xs mt-1 mb-4 ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
                   {plan.bestFor}
                 </p>
 
@@ -502,11 +542,11 @@ function App() {
                       <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-zinc-900'}`}>
                         ${(USD_PLAN_PRICES[plan.id]?.price ?? 32)}
                       </span>
-                      <span className={`text-xs font-bold uppercase ${plan.highlight ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                      <span className={`text-xs font-bold uppercase ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
                         USD
                       </span>
                       {USD_PLAN_PRICES[plan.id]?.originalPrice && (
-                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-400' : 'text-zinc-600'}`}>
                           ${USD_PLAN_PRICES[plan.id]?.originalPrice}
                         </span>
                       )}
@@ -517,7 +557,7 @@ function App() {
                         ₹{plan.price.toLocaleString('en-IN')}
                       </span>
                       {plan.originalPrice && (
-                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                        <span className={`text-sm line-through ${plan.highlight ? 'text-zinc-400' : 'text-zinc-600'}`}>
                           ₹{plan.originalPrice.toLocaleString('en-IN')}
                         </span>
                       )}
@@ -529,8 +569,8 @@ function App() {
                 <ul className="space-y-3 mb-8 flex-1">
                   {plan.features.map((f, j) => (
                     <li key={j} className="flex items-start gap-2.5 text-sm">
-                      <Check className={`w-4 h-4 mt-0.5 shrink-0 ${plan.highlight ? 'text-primary' : 'text-emerald-500'}`} />
-                      <span className={plan.highlight ? 'text-zinc-300' : 'text-zinc-700'}>{f}</span>
+                      <Check className={`w-4 h-4 mt-0.5 shrink-0 ${plan.highlight ? 'text-orange-400' : 'text-emerald-600'}`} />
+                      <span className={plan.highlight ? 'text-zinc-200' : 'text-zinc-700'}>{f}</span>
                     </li>
                   ))}
                 </ul>
@@ -538,11 +578,18 @@ function App() {
                 {/* CTA */}
                 <button
                   onClick={() => {
-                    trackEvent('pricing_plan_selected', { plan_id: plan.id, price: plan.price });
-                    setCheckoutPlan(plan);
+                    const activePrice = billingCurrency === 'USD'
+                      ? (USD_PLAN_PRICES[plan.id]?.price ?? plan.price)
+                      : plan.price;
+                    trackEvent('pricing_plan_selected', {
+                      plan_id: plan.id,
+                      price: activePrice,
+                      currency: billingCurrency,
+                    });
+                    setSelectedCheckoutPlan(plan);
                   }}
                   className={`w-full py-4 rounded-xl font-bold text-sm transition-all ${plan.highlight
-                      ? 'bg-primary text-white hover:bg-orange-600 shadow-lg shadow-orange-500/30'
+                      ? 'bg-primary text-white hover:bg-orange-800 shadow-lg shadow-orange-500/30'
                       : 'bg-zinc-900 text-white hover:bg-zinc-800 shadow-md'
                     }`}
                 >
@@ -551,7 +598,7 @@ function App() {
 
                 {/* Warranty note */}
                 {plan.printer && (
-                  <p className={`text-[10px] mt-3 text-center ${plan.highlight ? 'text-zinc-500' : 'text-zinc-400'}`}>
+                  <p className={`text-[10px] mt-3 text-center ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
                     <Shield className="w-3 h-3 inline mr-1" />
                     Hardware warranty by manufacturer
                   </p>
@@ -570,7 +617,7 @@ function App() {
               Everything You Need to Run Your Business
             </h2>
             <p className="mt-4 text-zinc-600 text-lg font-medium">
-              All features included in every plan. No module upsells, ever.
+              1-yr Base Plan (billing, QR ordering &amp; delivery) included — add KOT, WhatsApp Bill &amp; CRM, Credit Ledger, Barcode, or Inventory only when you need them.
             </p>
           </div>
 
@@ -616,10 +663,13 @@ function App() {
                       : 'bg-white/10 border-transparent hover:bg-white/40'
                     }`}
                 >
-                  <img src="/logo-pos.png" alt="POS App Logo" className="w-16 h-16 object-contain bg-white rounded-2xl shadow-sm border border-zinc-200 p-1 shrink-0" />
+                  <picture className="shrink-0">
+                    <source srcSet="/logo-pos.webp" type="image/webp" />
+                    <img src="/logo-pos.png" alt="POS App Logo" width={64} height={64} className="w-16 h-16 object-contain bg-white rounded-2xl shadow-sm border border-zinc-200 p-1" />
+                  </picture>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xl font-bold text-zinc-900">Cafe QR POS App</h4>
+                      <h3 className="text-xl font-bold text-zinc-900">Cafe QR POS App</h3>
                       {activeApp === 'pos' && <span className="w-2.5 h-2.5 bg-primary rounded-full animate-pulse"></span>}
                     </div>
                     <p className="text-zinc-600 text-sm mt-1 mb-3">Your master terminal register. Install on Android tablets, touch displays, or hand-held devices.</p>
@@ -627,6 +677,7 @@ function App() {
                       href="https://play.google.com/store/apps/details?id=com.cafeqr.app"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="View Cafe QR POS App on Google Play Store"
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -643,10 +694,13 @@ function App() {
                       : 'bg-white/10 border-transparent hover:bg-white/40'
                     }`}
                 >
-                  <img src="/logo-delivery.png" alt="Delivery App Logo" className="w-16 h-16 object-contain bg-white rounded-2xl shadow-sm border border-zinc-200 p-1 shrink-0" />
+                  <picture className="shrink-0">
+                    <source srcSet="/logo-delivery.webp" type="image/webp" />
+                    <img src="/logo-delivery.png" alt="Delivery App Logo" width={64} height={64} className="w-16 h-16 object-contain bg-white rounded-2xl shadow-sm border border-zinc-200 p-1" />
+                  </picture>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xl font-bold text-zinc-900">Cafe QR Delivery App</h4>
+                      <h3 className="text-xl font-bold text-zinc-900">Cafe QR Delivery App</h3>
                       {activeApp === 'delivery' && <span className="w-2.5 h-2.5 bg-primary rounded-full animate-pulse"></span>}
                     </div>
                     <p className="text-zinc-600 text-sm mt-1 mb-3">Driver tracking and dispatch system for fleet management.</p>
@@ -654,6 +708,7 @@ function App() {
                       href="https://play.google.com/store/apps/details?id=com.cafeqr.delivery"
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label="View Cafe QR Delivery App on Google Play Store"
                       className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline"
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -768,8 +823,8 @@ function App() {
                             <div>
                               <div className="flex items-center justify-between border-b border-zinc-100 pb-1.5 mb-2">
                                 <div>
-                                  <span className="text-[8px] font-bold text-zinc-400 uppercase tracking-wider">POS V2 Settle Order</span>
-                                  <h5 className="font-extrabold text-zinc-900 text-xs">Table 04 • ₹600.00</h5>
+                                  <span className="text-[8px] font-bold text-zinc-600 uppercase tracking-wider">POS V2 Settle Order</span>
+                                  <p className="font-extrabold text-zinc-900 text-xs">Table 04 • ₹600.00</p>
                                 </div>
                                 <button
                                   onClick={() => setShowSettleModal(false)}
@@ -843,7 +898,7 @@ function App() {
                               <button
                                 onClick={handleSettleOrder}
                                 disabled={isPrinting}
-                                className="w-full py-2.5 bg-primary hover:bg-orange-600 disabled:opacity-75 text-white font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 shadow-md transition-all"
+                                className="w-full py-2.5 bg-primary hover:bg-orange-800 disabled:opacity-75 text-white font-bold rounded-xl text-[11px] flex items-center justify-center gap-1.5 shadow-md transition-all"
                               >
                                 {isPrinting ? (
                                   <>
@@ -873,14 +928,17 @@ function App() {
                           >
                             <div>
                               <div className="flex items-center gap-2 mb-2 bg-white p-2 rounded-2xl border border-zinc-200/50 shadow-sm">
-                                <img src="/logo-pos.png" alt="POS App Logo" className="w-8 h-8 object-contain" />
+                                <picture className="shrink-0">
+                                  <source srcSet="/logo-pos.webp" type="image/webp" />
+                                  <img src="/logo-pos.png" alt="POS App Logo" width={32} height={32} className="w-8 h-8 object-contain" />
+                                </picture>
                                 <div className="flex-1 min-w-0">
                                   <div className="flex items-center justify-between">
-                                    <h5 className="font-extrabold text-zinc-900 text-xs leading-tight">Cafe QR POS V2</h5>
-                                    <span className="text-[8.5px] font-bold text-zinc-500">Table 04</span>
+                                    <p className="font-extrabold text-zinc-900 text-xs leading-tight">Cafe QR POS V2</p>
+                                    <span className="text-[8.5px] font-bold text-zinc-600">Table 04</span>
                                   </div>
-                                  <span className="inline-flex items-center gap-1 text-[8px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-100">
-                                    <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                  <span className="inline-flex items-center gap-1 text-[8px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded-full border border-emerald-100">
+                                    <span className="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-pulse"></span>
                                     Printer Connected
                                   </span>
                                 </div>
@@ -888,7 +946,7 @@ function App() {
 
                               <div className="space-y-1.5">
                                 <div className="flex justify-between items-center px-1">
-                                  <h6 className="text-[8.5px] font-extrabold text-zinc-400 uppercase tracking-wider">Active Ticket #1042</h6>
+                                  <p className="text-[8.5px] font-extrabold text-zinc-600 uppercase tracking-wider">Active Ticket #1042</p>
                                   <span className="text-[8px] bg-orange-100 text-primary font-bold px-1.5 py-0.2 rounded">3 Items</span>
                                 </div>
                                 <div className="bg-white rounded-2xl p-2.5 border border-zinc-200/50 shadow-sm space-y-1.5">
@@ -903,11 +961,11 @@ function App() {
                             <div className="space-y-1.5 pt-1.5">
                               <button
                                 onClick={() => setShowSettleModal(true)}
-                                className="w-full py-2.5 bg-primary hover:bg-orange-600 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
+                                className="w-full py-2.5 bg-primary hover:bg-orange-800 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all active:scale-[0.98]"
                               >
                                 <ShoppingBag className="w-3.5 h-3.5" /> Settle Order (₹600)
                               </button>
-                              <span className="text-[8px] text-zinc-400 block text-center font-medium">
+                              <span className="text-[8px] text-zinc-600 block text-center font-medium">
                                 Tap to test Cash / UPI / Card Settle Flow
                               </span>
                             </div>
@@ -917,9 +975,12 @@ function App() {
                         <motion.div key="delivery-screen" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }} transition={{ duration: 0.25, ease: "easeInOut" }} className="w-full h-full flex flex-col justify-between pt-4">
                           <div>
                             <div className="flex items-center gap-3 mb-6 bg-white p-3 rounded-2xl border border-zinc-200/50 shadow-sm">
-                              <img src="/logo-delivery.png" alt="Delivery App Logo" className="w-10 h-10 object-contain" />
+                              <picture className="shrink-0">
+                                <source srcSet="/logo-delivery.webp" type="image/webp" />
+                                <img src="/logo-delivery.png" alt="Delivery App Logo" width={40} height={40} className="w-10 h-10 object-contain" />
+                              </picture>
                               <div>
-                                <h5 className="font-extrabold text-zinc-900 text-sm leading-tight">Cafe QR Delivery</h5>
+                                <p className="font-extrabold text-zinc-900 text-sm leading-tight">Cafe QR Delivery</p>
                                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-primary bg-orange-50 px-2 py-0.5 rounded-full mt-0.5 border border-orange-100">
                                   <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
                                   Active Shift
@@ -927,19 +988,19 @@ function App() {
                               </div>
                             </div>
                             <div className="space-y-3">
-                              <h6 className="text-[10px] font-extrabold text-zinc-400 uppercase tracking-wider px-1">Upcoming Deliveries</h6>
+                              <p className="text-[10px] font-extrabold text-zinc-600 uppercase tracking-wider px-1">Upcoming Deliveries</p>
                               <div className="bg-white rounded-2xl p-3 border border-zinc-200/50 shadow-sm flex items-center justify-between">
                                 <div className="space-y-0.5">
-                                  <span className="text-[10px] font-bold text-zinc-400">Order #4829</span>
-                                  <h6 className="text-xs font-bold text-zinc-900">Pizza Plaza, Sector 4</h6>
-                                  <p className="text-[9px] text-zinc-500 font-medium">Distance: 1.2 km</p>
+                                  <span className="text-[10px] font-bold text-zinc-600">Order #4829</span>
+                                  <p className="text-xs font-bold text-zinc-900">Pizza Plaza, Sector 4</p>
+                                  <p className="text-[9px] text-zinc-600 font-medium">Distance: 1.2 km</p>
                                 </div>
-                                <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-full shrink-0">Ready</span>
+                                <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-full shrink-0">Ready</span>
                               </div>
                               <div className="h-28 bg-sky-50 border border-sky-100 rounded-2xl relative overflow-hidden flex items-center justify-center p-2 shadow-inner">
                                 <svg className="absolute w-full h-full inset-0 p-4" viewBox="0 0 100 50">
                                   <path d="M 10 40 Q 50 10 90 30" fill="none" stroke="#CBD5E1" strokeWidth="3" strokeLinecap="round" />
-                                  <path d="M 10 40 Q 50 10 90 30" fill="none" stroke="#F97316" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 3" />
+                                  <path d="M 10 40 Q 50 10 90 30" fill="none" stroke="#C2410C" strokeWidth="3" strokeLinecap="round" strokeDasharray="6 3" />
                                 </svg>
                                 <div className="absolute left-[13%] bottom-[20%] w-3 h-3 bg-zinc-900 rounded-full border-2 border-white shadow-sm flex items-center justify-center">
                                   <div className="w-1 h-1 bg-white rounded-full"></div>
@@ -947,7 +1008,7 @@ function App() {
                                 <div className="absolute right-[13%] bottom-[38%] text-primary animate-bounce">
                                   <MapPin className="w-4 h-4 fill-primary text-white" />
                                 </div>
-                                <span className="absolute bottom-2 left-3 text-[8px] font-bold text-zinc-500 bg-white/80 px-2 py-0.5 rounded-full border border-zinc-200">Simulating Route...</span>
+                                <span className="absolute bottom-2 left-3 text-[8px] font-bold text-zinc-600 bg-white/80 px-2 py-0.5 rounded-full border border-zinc-200">Simulating Route...</span>
                               </div>
                             </div>
                           </div>
@@ -955,7 +1016,7 @@ function App() {
                             <button className="w-full py-3.5 bg-zinc-900 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 hover:bg-zinc-800 transition-colors shadow-md">
                               Start Delivery Route
                             </button>
-                            <span className="text-[9px] text-zinc-400 block text-center font-semibold">Driver ID: Riyas (Online)</span>
+                            <span className="text-[9px] text-zinc-600 block text-center font-semibold">Driver ID: Riyas (Online)</span>
                           </div>
                         </motion.div>
                       )}
@@ -979,6 +1040,7 @@ function App() {
 
       {/* ── FAQ ────────────────────────────────────────────────────── */}
       <FAQ />
+      </main>
 
       {/* ── Footer ─────────────────────────────────────────────────── */}
       <SiteFooter
@@ -996,7 +1058,7 @@ function App() {
       {checkoutPlan && (
         <CheckoutModal
           plan={checkoutPlan}
-          onClose={() => setCheckoutPlan(null)}
+          onClose={() => setSelectedCheckoutPlan(null)}
           backendApiUrl={backendApiUrl}
           preferredCurrency={billingCurrency}
         />
