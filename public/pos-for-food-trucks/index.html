@@ -67,8 +67,29 @@
           "url": "https://www.cafeqr.in/pos-for-food-trucks/",
           "price": "4999",
           "priceCurrency": "INR",
+          "validFrom": "2026-01-01",
           "priceValidUntil": "2027-12-31",
-          "availability": "https://schema.org/InStock"
+          "itemCondition": "https://schema.org/NewCondition",
+          "availability": "https://schema.org/InStock",
+          "seller": { "@type": "Organization", "name": "CafeQR" },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
+            "shippingDestination": [{ "@type": "DefinedRegion", "addressCountry": "IN" }],
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "d" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "d" }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
         },
         "aggregateRating": {
           "@type": "AggregateRating",

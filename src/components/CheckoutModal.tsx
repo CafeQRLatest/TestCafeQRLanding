@@ -89,6 +89,49 @@ declare global {
   }
 }
 
+let razorpayLoadPromise: Promise<boolean> | null = null;
+
+function ensureRazorpayLoaded(): Promise<boolean> {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    return Promise.resolve(false);
+  }
+  if (window.Razorpay) {
+    return Promise.resolve(true);
+  }
+  if (razorpayLoadPromise) {
+    return razorpayLoadPromise;
+  }
+
+  razorpayLoadPromise = new Promise((resolve) => {
+    const existing = document.getElementById('cafeqr-razorpay-checkout-js') as HTMLScriptElement | null;
+    if (existing) {
+      if (window.Razorpay) {
+        resolve(true);
+        return;
+      }
+      existing.addEventListener('load', () => resolve(Boolean(window.Razorpay)), { once: true });
+      existing.addEventListener('error', () => {
+        razorpayLoadPromise = null;
+        resolve(false);
+      }, { once: true });
+      return;
+    }
+
+    const script = document.createElement('script');
+    script.id = 'cafeqr-razorpay-checkout-js';
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.async = true;
+    script.onload = () => resolve(Boolean(window.Razorpay));
+    script.onerror = () => {
+      razorpayLoadPromise = null;
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+
+  return razorpayLoadPromise;
+}
+
 function resolveInitialSelection(preferredCurrency?: 'INR' | 'USD'): {
   isoCode: string;
   dialCode: string;
@@ -127,10 +170,13 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
 
   useEffect(() => {
     isMountedRef.current = true;
+    if (plan) {
+      void ensureRazorpayLoaded();
+    }
     return () => {
       isMountedRef.current = false;
     };
-  }, []);
+  }, [plan]);
 
   // Lock background body scroll and isolate mouse wheel when modal is open
   useEffect(() => {
@@ -214,6 +260,23 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
     return Object.keys(e).length === 0;
   };
 
+  const completeOrderSuccess = (confirmedOrderId: string) => {
+    if (!isMountedRef.current || paymentCompletedRef.current) return;
+    paymentCompletedRef.current = true;
+    setOrderId(confirmedOrderId);
+    setConfirmedPhone(formattedE164Phone || form.phone);
+    trackEvent('checkout_payment_success', {
+      plan_id: plan.id,
+      price: displayPricing.amount,
+      currency: displayPricing.currency,
+      country: selectedCountry.isoCode,
+      order_id: confirmedOrderId,
+    });
+    setSuccess(true);
+    setPaymentError('');
+    setLoading(false);
+  };
+
   const checkOrderStatus = async (razorpayOrderId: string): Promise<boolean> => {
     try {
       const statusRes = await fetch(`${backendApiUrl}/api/v1/public/hardware-order/status/${encodeURIComponent(razorpayOrderId)}`);
@@ -222,12 +285,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       const info = statusJson.data || statusJson;
       if (info?.status === 'PAID') {
         if (!isMountedRef.current) return true;
-        paymentCompletedRef.current = true;
-        setOrderId(info.orderId || razorpayOrderId);
-        setConfirmedPhone(formattedE164Phone || form.phone);
-        setSuccess(true);
-        setPaymentError('');
-        setLoading(false);
+        completeOrderSuccess(info.orderId || razorpayOrderId);
         return true;
       }
     } catch {
@@ -306,9 +364,10 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
         throw new Error('Invalid payment response from server');
       }
 
-      // 2. Open Razorpay checkout
-      if (!window.Razorpay) {
-        throw new Error('Payment gateway is loading. Please try again in a moment.');
+      // 2. Open Razorpay checkout (lazy-loaded on modal open)
+      const razorpayReady = await ensureRazorpayLoaded();
+      if (!razorpayReady || !window.Razorpay) {
+        throw new Error('Payment gateway could not be loaded. Please check your connection and try again.');
       }
 
       const prefill: Record<string, string> = {
@@ -360,16 +419,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
             }
 
             const verifyData = await verifyRes.json();
-            paymentCompletedRef.current = true;
-            setOrderId(verifyData.data?.orderId || response.razorpay_order_id);
-            setConfirmedPhone(formattedE164Phone || form.phone);
-            trackEvent('checkout_payment_success', {
-              plan_id: plan.id,
-              price: displayPricing.amount,
-              currency: displayPricing.currency,
-              country: selectedCountry.isoCode,
-            });
-            setSuccess(true);
+            completeOrderSuccess(verifyData.data?.orderId || response.razorpay_order_id);
           } catch (err: unknown) {
             // Fallback: webhook may have already captured & provisioned this order
             const recovered = await pollOrderStatusWithRetry(response.razorpay_order_id || payment.orderId, 4, 2000);

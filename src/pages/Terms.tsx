@@ -18,7 +18,10 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </button>
           <div className="flex items-center gap-3">
-            <img src="/logo.png" alt="Cafe QR Logo" className="w-8 h-8 object-contain rounded-md" />
+            <picture>
+              <source srcSet="/logo-sm.webp" type="image/webp" />
+              <img src="/logo.png" alt="Cafe QR Logo" width={32} height={31} className="w-8 h-8 object-contain rounded-md" />
+            </picture>
             <span className="text-base font-bold tracking-tight text-zinc-900">Cafe QR ERP</span>
           </div>
         </div>

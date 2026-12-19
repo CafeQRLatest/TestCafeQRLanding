@@ -184,6 +184,159 @@ const niches = [
       { q: 'Can I connect thermal receipt printers with automatic paper cutters?', a: 'Yes. CafeQR supports both 58mm compact mobile printers and 80mm high-speed heavy-duty auto-cutters via Bluetooth, USB, or LAN.' }
     ],
     whatsappMessage: 'Hi CafeQR! I want CafeQR POS for my Pizzeria.'
+  },
+  {
+    slug: 'pos-for-retail-stores',
+    name: 'Retail, Kirana & General Stores',
+    badge: 'BARCODE BILLING & INVENTORY ERP',
+    title: 'Retail Shop POS & Barcode Billing Software | CafeQR',
+    metaTitle: 'Best Retail Shop POS & Barcode Billing Software | CafeQR',
+    metaDescription: 'Fast barcode billing, GST stock alerts, khata ledger & wireless thermal receipts for retail stores and general merchants. Kit at ₹4,999.',
+    keywords: 'retail billing software, kirana store POS app, barcode billing machine, general store GST software, shop billing system India, CafeQR retail',
+    heroSubtitle: 'Stop losing hours to manual stock notebooks or bulky desktop billing setups. Run fast barcode checkout from any Android phone, tablet, or Windows PC with GST invoices, customer khata ledgers, and 2-second thermal receipts.',
+    receiptHeader: 'LAXMI SUPER RETAIL & MART',
+    receiptSub: 'Counter 01 • GSTIN: 29ABCDE1234F1Z5',
+    receiptItems: [
+      { name: '2x Classic Basmati Rice 5kg', price: '₹1,180.00' },
+      { name: '3x Sunflower Cooking Oil 1L', price: '₹435.00' },
+      { name: '1x Herbal Bath Soap (4-Pack)', price: '₹160.00' }
+    ],
+    receiptSubtotal: '₹1,690.48',
+    receiptTax: '₹84.52 (CGST + SGST)',
+    receiptTotal: '₹1,775.00',
+    receiptToken: 'INV #RT-1084 • HSN INCLUDED',
+    receiptPaidVia: 'PAID VIA UPI • KHATA & STOCK SYNCED',
+    printerImg: '/printer-2inch.png',
+    printerName: '58mm Portable Bluetooth Printer',
+    printerBadge: 'Instant Barcode & UPI Receipts',
+    showcaseDesc: 'Calibrated for rapid retail counter turnover, USB/Bluetooth barcode scanning, GST HSN tax slabs, and zero internet downtime.',
+    showcaseBullets: [
+      '✓ Instant USB, Bluetooth & phone camera barcode billing',
+      '✓ Digital Customer Credit (Khata) + WhatsApp payment links',
+      '✓ Low-stock alerts, supplier purchase logs & GST reports',
+      '✓ Free branded online catalog for neighborhood pickup & delivery'
+    ],
+    comparisonHeading: 'Why Retail Shop Owners Upgrade to CafeQR',
+    painPoints: [
+      { title: 'Rapid Barcode & SKU Checkout', desc: 'Scan product barcodes using your phone camera or any USB/Bluetooth scanner to add items instantly with accurate MRP and discount pricing.' },
+      { title: 'Customer Khata Ledger + Reminders', desc: 'Track regular customer credit (udhar) balances cleanly inside the POS and send instant WhatsApp payment reminders without paper registers.' },
+      { title: 'GST Billing & Live Mobile Sync', desc: 'Generate GST-compliant tax bills with HSN breakdowns while tracking daily profits, cash drawer totals, and low stock live from your phone.' }
+    ],
+    comparison: [
+      { feature: 'Counter & Barcode Speed', cafeqr: 'Instant Barcode Scan & 2s Print', legacy: 'Slow manual typing / calculator' },
+      { feature: 'Customer Credit (Khata)', cafeqr: 'Built-in CRM & WhatsApp Reminders', legacy: 'Lost or messy paper notebooks' },
+      { feature: 'Complete Hardware Bundle', cafeqr: '₹4,999 (Printer Included) or ₹2,499/yr App', legacy: '₹25,000+ bulky PC, UPS & software fees' },
+      { feature: 'Offline Billing Safeguard', cafeqr: '100% Offline (Syncs automatically)', legacy: 'Stops working when internet drops' }
+    ],
+    faqs: [
+      { q: 'Does CafeQR work with USB and Bluetooth barcode scanners for retail shops?', a: 'Yes! You can plug in any standard USB or wireless Bluetooth barcode scanner, or even scan product barcodes directly using your Android smartphone or tablet camera.' },
+      { q: 'Can we manage customer credit (khata/udhar) and supplier expenses?', a: 'Yes. CafeQR includes a full Customer Credit Ledger, daily cash & UPI settlement tracking, expense logs, and WhatsApp payment reminders in one app.' },
+      { q: 'Does it work on both Android phones/tablets and Windows billing PCs?', a: 'Yes! CafeQR runs smoothly on Android, Windows, iOS, and Web browsers simultaneously with live cloud inventory sync across your counters.' },
+      { q: 'What does the ₹4,999 Retail Starter Kit include?', a: 'You get a brand-new 58mm portable Bluetooth thermal printer with warranty, a full 1-year CafeQR POS Core license, GST tax setup, and onboarding support.' }
+    ],
+    whatsappMessage: 'Hi CafeQR! I want CafeQR POS for my Retail / General Store.'
+  },
+  {
+    slug: 'pos-for-grocery-supermarkets',
+    name: 'Grocery Stores & Supermarkets',
+    badge: 'MRP, WEIGHT PRICING & BARCODE POS',
+    title: 'Grocery & Supermarket POS Billing Software | CafeQR',
+    metaTitle: 'Best Grocery Store & Supermarket POS Billing System | CafeQR',
+    metaDescription: 'Speed up supermarket queues with rapid barcode scan, weight pricing, MRP & GST invoicing, expiry stock alerts & zero-commission home delivery.',
+    keywords: 'grocery store POS software, supermarket billing software India, mini mart billing system, kirana barcode POS, CafeQR supermarket',
+    heroSubtitle: 'Built for busy grocery stores, organic marts, dry fruit shops, and mini-supermarkets. Bill packaged barcode items alongside loose weight produce, track expiry & low-stock alerts, and launch 0%-commission local delivery.',
+    receiptHeader: 'GREEN VALLEY SUPERMARKET',
+    receiptSub: 'Lane 01 • Fast Barcode Checkout',
+    receiptItems: [
+      { name: '1.500 kg Fresh Tomatoes @ ₹40/kg', price: '₹60.00' },
+      { name: '2x Whole Wheat Chakki Atta 10kg', price: '₹840.00' },
+      { name: '2x Cold Pressed Coconut Oil 500ml', price: '₹390.00' }
+    ],
+    receiptSubtotal: '₹1,228.57',
+    receiptTax: '₹61.43 (CGST 2.5% + SGST 2.5%)',
+    receiptTotal: '₹1,290.00',
+    receiptToken: 'BILL #SM-4921 • 5 ITEMS',
+    receiptPaidVia: 'PAID VIA UPI QR • STOCK DEDUCTED',
+    printerImg: '/printer-3inch.png',
+    printerName: '80mm High-Speed Auto-Cutter Printer',
+    printerBadge: 'Built for Fast Supermarket Lanes',
+    showcaseDesc: 'Engineered for thousands of packaged SKUs plus loose weight billing (kg/gm), expiry alerts, MRP discounts, and neighborhood delivery.',
+    showcaseBullets: [
+      '✓ Bill packaged barcode items + loose weight grains/produce on 1 screen',
+      '✓ Real-time inventory, low-stock & expiry date alerts',
+      '✓ Branded 0%-commission local grocery ordering website included',
+      '✓ 100% offline billing mode keeps checkout lanes moving nonstop'
+    ],
+    comparisonHeading: 'Why Grocery & Supermarket Owners Switch to CafeQR',
+    painPoints: [
+      { title: 'Packaged Barcodes + Loose Weight Items', desc: 'Handle both barcode-scanned FMCG packs and custom decimal weight quantities (0.250 kg, 1.500 kg) on a single fast billing screen.' },
+      { title: 'Low-Stock & Expiry Alerts', desc: 'Monitor top-selling staples and dry fruits cleanly with instant low-stock notifications and supplier purchase logs before shelves run empty.' },
+      { title: 'Zero-Commission Home Delivery App', desc: 'Give neighborhood families your own branded online grocery ordering link with UPI/COD settlement — zero aggregator commissions.' }
+    ],
+    comparison: [
+      { feature: 'SKU & Loose Weight Support', cafeqr: 'Barcodes + Decimal kg/gm Billing', legacy: 'Separate manual weighing slips' },
+      { feature: 'Direct Home Delivery Website', cafeqr: 'Included Free (0% Commission)', legacy: 'Costs extra or loses 25%+ to apps' },
+      { feature: 'Pricing & Multi-Counter Sync', cafeqr: '₹2,499/yr App or ₹4,999 Starter Kit', legacy: '₹35,000+ complex ERP renewals' },
+      { feature: 'Network Failure Safeguard', cafeqr: 'Full Offline Checkout + Auto-Sync', legacy: 'Checkout lanes stall offline' }
+    ],
+    faqs: [
+      { q: 'Can CafeQR bill loose items sold by weight like fruits, vegetables, and dry fruits?', a: 'Yes! Cashiers can select or weigh items in exact decimals (such as 0.25 kg or 1.5 kg) right alongside barcode-scanned packaged goods in the same bill.' },
+      { q: 'Can our supermarket run multiple billing counters simultaneously?', a: 'Yes. You can connect multiple Windows PCs, Android tablets, or touchscreen counters to one centralized inventory and owner reporting dashboard.' },
+      { q: 'Does CafeQR give us our own online grocery delivery website?', a: 'Yes! CafeQR includes a free direct online storefront where local customers can browse stock and place pickup or home delivery orders at zero commission.' },
+      { q: 'What printers work for supermarket bills?', a: 'CafeQR supports standard 80mm (3-inch) auto-cutter desktop printers and 58mm Bluetooth thermal printers via USB, LAN, or Bluetooth.' }
+    ],
+    whatsappMessage: 'Hi CafeQR! I want CafeQR POS for my Grocery Store / Supermarket.'
+  },
+  {
+    slug: 'pos-for-boutiques',
+    name: 'Fashion, Apparel & Boutique Stores',
+    badge: 'SIZE / COLOR VARIANTS & CRM LOYALTY',
+    title: 'Apparel, Boutique & Fashion Retail POS | CafeQR',
+    metaTitle: 'Best Fashion Boutique & Apparel Store POS Billing | CafeQR',
+    metaDescription: 'Manage garment size, color variants, barcode tags, exchanges, GST billing & customer loyalty for fashion boutiques and footwear shops.',
+    keywords: 'fashion boutique POS software, apparel billing software, clothing store POS India, garment retail billing, footwear shop POS, CafeQR boutique',
+    heroSubtitle: 'Track every garment, saree, footwear pair, or accessory cleanly across sizes (S/M/L/XL) and colors. Print crisp GST bills, manage customer profiles, handle smooth exchanges, and share your catalog on WhatsApp.',
+    receiptHeader: 'AURA STUDIO & APPAREL',
+    receiptSub: 'Flagship Store • GST Tax Invoice',
+    receiptItems: [
+      { name: '1x Linen Mandarin Shirt (Size L · Olive)', price: '₹1,499.00' },
+      { name: '1x Handloom Kurta Set (Size M)', price: '₹2,299.00' },
+      { name: '1x Leather Crossbody Tote', price: '₹1,199.00' }
+    ],
+    receiptSubtotal: '₹4,461.61',
+    receiptTax: '₹535.39 (Apparel GST Split)',
+    receiptTotal: '₹4,997.00',
+    receiptToken: 'INV #AP-772 • 7-DAY EXCHANGE POLICY',
+    receiptPaidVia: 'PAID VIA CARD / UPI • CRM UPDATED',
+    printerImg: '/printer-2inch.png',
+    printerName: '58mm Portable Bluetooth Thermal Printer',
+    printerBadge: 'Sleek Boutique Counter Footprint',
+    showcaseDesc: 'Tailored for apparel boutiques, footwear stores, and lifestyle retail needing clean size/color variants, CRM loyalty, and GST billing.',
+    showcaseBullets: [
+      '✓ Track size (S/M/L/XL/38–44) & color variants cleanly per item',
+      '✓ Save shopper phone numbers & purchase history automatically',
+      '✓ Generate clean GST invoices with itemized tax rates',
+      '✓ Share a branded online lookbook store for direct WhatsApp orders'
+    ],
+    comparisonHeading: 'Why Fashion & Boutique Owners Upgrade to CafeQR',
+    painPoints: [
+      { title: 'Clean Size & Color Variant Stock', desc: 'Avoid creating messy duplicate products. Organize every shirt, dress, or shoe under one parent style with exact S/M/L/XL and color counts.' },
+      { title: 'Built-In VIP Customer CRM', desc: 'Capture customer preferences and purchase history during billing to invite repeat shoppers back during festive drops and seasonal sales.' },
+      { title: 'Modern Minimal Counter Setup', desc: 'Replace clunky desktop towers with a sleek tablet or laptop paired wirelessly via Bluetooth printer so your boutique counter stays clutter-free.' }
+    ],
+    comparison: [
+      { feature: 'Size & Color Variant Tracking', cafeqr: 'Native Multi-Variant Matrix', legacy: 'Separate confusing SKU lists' },
+      { feature: 'Customer History & WhatsApp Sync', cafeqr: 'Integrated Buyer CRM & Digital Store', legacy: 'Paper bills with zero buyer data' },
+      { feature: 'Counter Aesthetics & Space', cafeqr: 'Sleek Tablet + Wireless Bluetooth Printer', legacy: 'Bulky tangled desktop CPU cables' },
+      { feature: 'Annual Software & Hardware Cost', cafeqr: '₹2,499/yr App or ₹4,999 Starter Kit', legacy: '₹30,000+ boutique software lock-ins' }
+    ],
+    faqs: [
+      { q: 'Can CafeQR manage garment sizes, colors, and seasonal pricing variants?', a: 'Yes! CafeQR supports multi-variant item structures cleanly so you can select Size (XS–XXL) or footwear numbers alongside color/price at checkout while updating stock automatically.' },
+      { q: 'Can we share a digital shopping catalog link with Instagram & WhatsApp buyers?', a: 'Yes. Every CafeQR subscription generates a clean branded online store website where boutique shoppers can browse collections and pay directly with 0% commission.' },
+      { q: 'Does CafeQR support different GST slabs for apparel under and above threshold limits?', a: 'Yes, you can assign custom 5% or 12% GST tax rules cleanly at category or product level.' },
+      { q: 'Can multi-branch clothing boutiques monitor all showrooms together?', a: 'Yes! Owners get a centralized multi-branch dashboard to inspect stock transfers, daily revenue, and top-performing collections across every outlet live.' }
+    ],
+    whatsappMessage: 'Hi CafeQR! I want CafeQR POS for my Fashion Boutique / Apparel Store.'
   }
 ];
 
@@ -506,10 +659,29 @@ function generateCustomPageHtml(item, isCity) {
           "url": "https://www.cafeqr.in/${item.slug}/",
           "price": "4999",
           "priceCurrency": "INR",
+          "validFrom": "2026-01-01",
           "priceValidUntil": "2027-12-31",
           "itemCondition": "https://schema.org/NewCondition",
           "availability": "https://schema.org/InStock",
-          "seller": { "@type": "Organization", "name": "CafeQR POS" }
+          "seller": { "@type": "Organization", "name": "CafeQR POS" },
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "INR" },
+            "shippingDestination": [{ "@type": "DefinedRegion", "addressCountry": "IN" }],
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": { "@type": "QuantitativeValue", "minValue": 0, "maxValue": 1, "unitCode": "d" },
+              "transitTime": { "@type": "QuantitativeValue", "minValue": 2, "maxValue": 4, "unitCode": "d" }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "IN",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnMethod": "https://schema.org/ReturnByMail",
+            "returnFees": "https://schema.org/FreeReturn"
+          }
         },
         "aggregateRating": {
           "@type": "AggregateRating",
@@ -817,7 +989,7 @@ function generateCustomPageHtml(item, isCity) {
 
   <header>
     <a href="https://www.cafeqr.in/" class="logo-group">
-      <img src="/logo.png" alt="CafeQR Logo">
+      <img src="/logo.png" alt="CafeQR Logo" width="37" height="36">
       <span class="logo-text">CafeQR</span>
     </a>
     <a href="${whatsappUrl}" target="_blank" class="nav-cta">WhatsApp Demo</a>
@@ -870,12 +1042,14 @@ function generateCustomPageHtml(item, isCity) {
       <div class="showcase-info">
         <span class="badge" style="margin-bottom: 0.75rem;">LIVE THERMAL BILL PREVIEW</span>
         <h3>Built for the Real-World Operations of ${item.name}</h3>
-        <p>No generic templates or rigid retail software. CafeQR is calibrated for fast counter turnover, instant Bluetooth printing, and zero internet downtime.</p>
+        <p>${item.showcaseDesc || 'No generic templates or slow legacy software. CafeQR is calibrated for fast counter turnover, instant Bluetooth printing, and zero internet downtime.'}</p>
         <ul class="feature-check-list">
-          <li>✓ 2-second wireless ESC/POS Bluetooth printing</li>
-          <li>✓ Dynamic UPI QR code generated on every bill</li>
-          <li>✓ 100% offline billing safeguard during network drops</li>
-          <li>✓ Zero commissions on your branded delivery website</li>
+          ${(item.showcaseBullets || [
+            '✓ 2-second wireless ESC/POS Bluetooth printing',
+            '✓ Dynamic UPI QR code generated on every bill',
+            '✓ 100% offline billing safeguard during network drops',
+            '✓ Zero commissions on your branded delivery website'
+          ]).map(b => `<li>${b}</li>`).join('\n          ')}
         </ul>
       </div>
     </div>
@@ -891,7 +1065,7 @@ function generateCustomPageHtml(item, isCity) {
 
     <!-- ── Comparison Table ────────────────────────────────────────────── -->
     <section class="comparison-section">
-      <h2>Why Food Businesses Upgrade to CafeQR</h2>
+      <h2>${item.comparisonHeading || 'Why Food Businesses Upgrade to CafeQR'}</h2>
       <div class="table-wrap">
         <table>
           <thead>

@@ -23,6 +23,9 @@ const SOLUTIONS_LINKS: FooterLink[] = [
   { label: 'Ice Cream & Dessert Parlors', href: '/pos-for-ice-cream-dessert-parlors/' },
   { label: 'Pizzerias & Italian Cafes', href: '/pos-for-pizzerias/' },
   { label: 'Food Trucks & Kiosks', href: '/pos-for-food-trucks/' },
+  { label: 'Retail & General Stores', href: '/pos-for-retail-stores/' },
+  { label: 'Grocery & Supermarkets', href: '/pos-for-grocery-supermarkets/' },
+  { label: 'Fashion & Boutiques', href: '/pos-for-boutiques/' },
 ];
 
 const COMPARE_LINKS: FooterLink[] = [
@@ -190,13 +193,16 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
         {/* Sub-footer with safe clearance on right for FloatingWhatsApp FAB */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pt-7 sm:pr-56 text-xs text-zinc-500">
           <div className="flex items-center gap-2.5">
-            <img src="/logo.png" alt="Cafe QR Logo" className="w-7 h-7 object-contain rounded-md" />
+            <picture>
+              <source srcSet="/logo-sm.webp" type="image/webp" />
+              <img src="/logo.png" alt="Cafe QR Logo" width={28} height={27} className="w-7 h-7 object-contain rounded-md" />
+            </picture>
             <span className="font-bold text-zinc-800 text-sm">Cafe QR POS System</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-zinc-500 text-left sm:text-right">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-zinc-600 text-left sm:text-right">
             <span>© {new Date().getFullYear()} Cafe QR. All rights reserved.</span>
-            <span className="text-zinc-300 hidden sm:inline">•</span>
-            <span className="text-zinc-400">Built for Hospitality &amp; Retail Worldwide</span>
+            <span className="text-zinc-400 hidden sm:inline" aria-hidden="true">•</span>
+            <span className="text-zinc-600">Built for Hospitality &amp; Retail Worldwide</span>
           </div>
         </div>
       </div>
