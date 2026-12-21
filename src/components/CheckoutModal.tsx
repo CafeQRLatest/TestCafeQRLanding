@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, MapPin, User, Phone, Mail, Check, AlertCircle, Loader2, Package, Globe, Building2 } from 'lucide-react';
-import { trackEvent } from '../utils/analytics';
+import { trackEvent, readMetaBrowserIds } from '../utils/analytics';
 import {
   COUNTRIES,
   type CountryOption,
@@ -410,6 +410,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
                 razorpaySignature: response.razorpay_signature,
                 planId: plan.id,
                 customer: customerPayload,
+                ...readMetaBrowserIds(),
               }),
             });
 

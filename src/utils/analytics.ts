@@ -152,6 +152,13 @@ function dispatchMetaPixelEvent(
     return;
   }
 
+  if (eventName === 'whatsapp_demo_click') {
+    window.fbq('track', 'Contact', {
+      content_name: String(params?.location ?? 'whatsapp'),
+    });
+    return;
+  }
+
   if (eventName === 'checkout_payment_success') {
     const purchasePayload = {
       content_name: planId,
@@ -165,6 +172,32 @@ function dispatchMetaPixelEvent(
       window.fbq('track', 'Purchase', purchasePayload);
     }
   }
+}
+
+function readCookie(name: string): string | undefined {
+  if (typeof document === 'undefined') return undefined;
+  const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : undefined;
+}
+
+/**
+ * Reads Meta browser identifiers (_fbp / _fbc cookies, with fbclid fallback for _fbc)
+ * so backend CAPI Purchase events achieve higher Event Match Quality.
+ */
+export function readMetaBrowserIds(): { fbp?: string; fbc?: string } {
+  if (typeof window === 'undefined') return {};
+  const fbp = readCookie('_fbp');
+  let fbc = readCookie('_fbc');
+  if (!fbc) {
+    const fbclid = new URLSearchParams(window.location.search).get('fbclid')?.trim();
+    if (fbclid) {
+      fbc = `fb.1.${Date.now()}.${fbclid}`;
+    }
+  }
+  return {
+    ...(fbp ? { fbp } : {}),
+    ...(fbc ? { fbc } : {}),
+  };
 }
 
 /**
