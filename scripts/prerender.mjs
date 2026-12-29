@@ -10,10 +10,12 @@ const ssrDir = path.join(projectRoot, 'dist-ssr');
 
 const GA_ID_PATTERN = /^G-[A-Z0-9]+$/i;
 const CLARITY_ID_PATTERN = /^[a-z0-9]+$/i;
+const META_PIXEL_ID_PATTERN = /^\d{5,25}$/;
 
 function buildAnalyticsHeadSnippet() {
   const gaId = (process.env.VITE_GA_MEASUREMENT_ID || '').trim();
   const clarityId = (process.env.VITE_CLARITY_PROJECT_ID || '').trim();
+  const metaPixelId = (process.env.VITE_META_PIXEL_ID || '').trim();
   const parts = [];
 
   if (gaId && GA_ID_PATTERN.test(gaId)) {
@@ -25,6 +27,12 @@ function buildAnalyticsHeadSnippet() {
   if (clarityId && CLARITY_ID_PATTERN.test(clarityId)) {
     parts.push(
       `if(!d.getElementById('cafeqr-clarity-script')){w.clarity=w.clarity||function(){(w.clarity.q=w.clarity.q||[]).push(arguments);};var cs=d.createElement('script');cs.id='cafeqr-clarity-script';cs.async=true;cs.src='https://www.clarity.ms/tag/${clarityId}';d.head.appendChild(cs);}`
+    );
+  }
+
+  if (metaPixelId && META_PIXEL_ID_PATTERN.test(metaPixelId)) {
+    parts.push(
+      `if(!d.getElementById('cafeqr-meta-pixel-script')){if(!w.fbq){var n=w.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};if(!w._fbq)w._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}w.fbq('init','${metaPixelId}');w.fbq('track','PageView');var ms=d.createElement('script');ms.id='cafeqr-meta-pixel-script';ms.async=true;ms.src='https://connect.facebook.net/en_US/fbevents.js';d.head.appendChild(ms);}`
     );
   }
 
@@ -73,7 +81,7 @@ async function run() {
     const htmlFiles = collectHtmlFiles(distDir);
     for (const filePath of htmlFiles) {
       let content = fs.readFileSync(filePath, 'utf-8');
-      if (!content.includes('cafeqr-ga4-script') && !content.includes('cafeqr-clarity-script') && content.includes('</head>')) {
+      if (!content.includes('cafeqr-ga4-script') && !content.includes('cafeqr-clarity-script') && !content.includes('cafeqr-meta-pixel-script') && content.includes('</head>')) {
         content = content.replace('</head>', `${analyticsSnippet}</head>`);
         fs.writeFileSync(filePath, content, 'utf-8');
       }

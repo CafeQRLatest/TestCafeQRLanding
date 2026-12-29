@@ -501,15 +501,15 @@ function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`relative p-8 rounded-[2rem] border backdrop-blur-xl flex flex-col transition-all ${plan.highlight
+                className={`relative p-8 rounded-[2rem] border backdrop-blur-xl flex flex-col transition-all ${billingCurrency === 'USD' && plan.id === 'SOFTWARE_ONLY' ? 'order-first' : ''} ${plan.highlight
                     ? 'bg-zinc-900/90 border-zinc-700/50 text-white shadow-2xl scale-[1.03] ring-2 ring-primary/30'
                     : 'bg-white/70 border-white/60 shadow-[0_8px_30px_rgba(0,0,0,0.04)]'
                   }`}
               >
                 {/* Badge */}
-                {plan.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#EA580C] text-white text-xs font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-1.5">
-                    <Star className="w-3 h-3" /> {plan.badge}
+                {(billingCurrency === 'USD' && plan.id === 'SOFTWARE_ONLY' ? 'BEST FOR GLOBAL' : plan.badge) && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-[#EA580C] text-white text-xs font-bold rounded-full shadow-lg shadow-orange-500/30 flex items-center gap-1.5 whitespace-nowrap">
+                    <Star className="w-3 h-3" /> {billingCurrency === 'USD' && plan.id === 'SOFTWARE_ONLY' ? 'BEST FOR GLOBAL' : plan.badge}
                   </div>
                 )}
 
@@ -606,7 +606,9 @@ function App() {
                   </div>
                   <p className={`text-[11px] font-semibold mt-1 ${plan.highlight ? 'text-zinc-300' : 'text-zinc-600'}`}>
                     {billingCurrency === 'USD'
-                      ? `≈ $${((USD_PLAN_PRICES[plan.id]?.price ?? 32) / 12).toFixed(2)}/mo equivalent · Zero commission`
+                      ? plan.printer
+                        ? 'Courier fee confirmed post-order · Local printers supported'
+                        : `≈ $${((USD_PLAN_PRICES[plan.id]?.price ?? 32) / 12).toFixed(2)}/mo equivalent · Zero commission`
                       : plan.printer
                         ? 'One-time printer cost · Year 2+ ₹999/yr (₹2.7/day)'
                         : '≈ ₹6.8/day Year-1 · Year 2+ ₹999/yr (₹2.7/day)'}
