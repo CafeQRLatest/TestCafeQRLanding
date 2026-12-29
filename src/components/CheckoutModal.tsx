@@ -169,6 +169,7 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   const isMountedRef = useRef(true);
   const paymentCompletedRef = useRef(false);
   const abandonSentRef = useRef(false);
+  const abandonCaptureRef = useRef<() => boolean>(() => false);
 
   useEffect(() => {
     isMountedRef.current = true;
@@ -179,6 +180,68 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
       isMountedRef.current = false;
     };
   }, [plan]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        const sent = abandonCaptureRef.current();
+        if (plan && !paymentCompletedRef.current) {
+          trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: sent ? 'abandon_captured' : 'escape_dismissed' });
+        }
+        onClose();
+      }
+    };
+    const onPageHide = () => {
+      abandonCaptureRef.current();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pagehide', onPageHide);
+    };
+  }, [onClose, plan]);
+
+  useEffect(() => {
+    abandonCaptureRef.current = () => {
+      if (!plan || paymentCompletedRef.current || abandonSentRef.current) {
+        return false;
+      }
+      const digits = form.phone.replace(/[^0-9]/g, '');
+      const dialDigits = dialCode.replace(/[^0-9]/g, '');
+      const e164 = dialDigits ? `+${dialDigits}${digits}` : (digits ? `+${digits}` : '');
+      const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
+      const hasPhone = digits.length >= 7;
+      if (!hasEmail && !hasPhone) {
+        return false;
+      }
+      abandonSentRef.current = true;
+      const countryOpt = findCountryOption(country);
+      const pricing = getDisplayPlanPrice(plan.id, plan.price, countryOpt.isoCode);
+      const attrSummary = formatAttributionSummary();
+      const abandonPayload = {
+        name: form.name.trim() || 'Checkout Visitor',
+        businessName: form.businessName.trim() || undefined,
+        phone: hasPhone ? (e164 || digits) : undefined,
+        email: hasEmail ? form.email.trim() : undefined,
+        city: form.city.trim() || countryOpt.name,
+        source: 'CHECKOUT_ABANDON',
+        notes: `Abandoned checkout: ${plan.id} (${pricing.formatted}) | Country: ${countryOpt.name}${attrSummary ? ` | ${attrSummary}` : ''}`,
+      };
+      try {
+        void fetch(`${backendApiUrl}/api/v1/public/leads`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(abandonPayload),
+          keepalive: true,
+        });
+      } catch {
+        // Non-blocking best-effort lead recovery
+      }
+      return true;
+    };
+  }, [backendApiUrl, country, dialCode, form, plan]);
 
   // Lock background body scroll and isolate mouse wheel when modal is open
   useEffect(() => {
@@ -470,33 +533,9 @@ export default function CheckoutModal({ plan, onClose, backendApiUrl, preferredC
   };
 
   const handleClose = () => {
-    const hasEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim());
-    const hasPhone = cleanPhoneDigits.length >= 7;
-    if (!paymentCompletedRef.current && !abandonSentRef.current && (hasEmail || hasPhone)) {
-      abandonSentRef.current = true;
-      const attrSummary = formatAttributionSummary();
-      const abandonPayload = {
-        name: form.name.trim() || 'Checkout Visitor',
-        businessName: form.businessName.trim() || undefined,
-        phone: hasPhone ? (formattedE164Phone || cleanPhoneDigits) : undefined,
-        email: hasEmail ? form.email.trim() : undefined,
-        city: form.city.trim() || selectedCountry.name,
-        source: 'CHECKOUT_ABANDON',
-        notes: `Abandoned checkout: ${plan.id} (${displayPricing.formatted}) | Country: ${selectedCountry.name}${attrSummary ? ` | ${attrSummary}` : ''}`,
-      };
-      try {
-        void fetch(`${backendApiUrl}/api/v1/public/leads`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(abandonPayload),
-          keepalive: true,
-        });
-      } catch {
-        // Non-blocking best-effort lead recovery
-      }
-      trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: 'abandon_captured' });
-    } else if (!paymentCompletedRef.current) {
-      trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: 'dismissed' });
+    const sent = abandonCaptureRef.current();
+    if (!paymentCompletedRef.current) {
+      trackEvent('checkout_modal_closed', { plan_id: plan.id, stage: sent ? 'abandon_captured' : 'dismissed' });
     }
     onClose();
   };

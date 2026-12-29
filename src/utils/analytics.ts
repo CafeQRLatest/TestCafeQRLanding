@@ -35,9 +35,21 @@ function isAnalyticsEnabled(): boolean {
   return isProductionAnalyticsHost() || (import.meta.env.VITE_ENABLE_ANALYTICS ?? '').trim() === 'true';
 }
 
+function isEeaAdsBlocked(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    if (!/^Europe\//i.test(tz)) return false;
+    return window.localStorage.getItem('cafeqr_consent_v1') !== 'granted';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Initializes Google Analytics 4, Microsoft Clarity, and Meta Pixel once on the client
  * when configured via environment variables (safe no-op outside Production cafeqr.in unless enabled).
+ * Respects UK/EEA consent choice for Meta Pixel & Clarity when running in Europe/* timezones.
  */
 export function initAnalytics(): void {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -48,6 +60,7 @@ export function initAnalytics(): void {
   const gaId = (import.meta.env.VITE_GA_MEASUREMENT_ID ?? '').trim();
   const clarityId = (import.meta.env.VITE_CLARITY_PROJECT_ID ?? '').trim();
   const metaPixelId = (import.meta.env.VITE_META_PIXEL_ID ?? '').trim();
+  const adsBlocked = isEeaAdsBlocked();
 
   if (gaId && GA_ID_PATTERN.test(gaId) && !document.getElementById('cafeqr-ga4-script')) {
     window.dataLayer = window.dataLayer || [];
@@ -56,6 +69,14 @@ export function initAnalytics(): void {
       // eslint-disable-next-line prefer-rest-params
       window.dataLayer!.push(arguments);
     };
+    if (adsBlocked) {
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+      });
+    }
     window.gtag('js', new Date());
     window.gtag('config', gaId);
 
@@ -66,7 +87,7 @@ export function initAnalytics(): void {
     document.head.appendChild(script);
   }
 
-  if (clarityId && CLARITY_ID_PATTERN.test(clarityId) && !document.getElementById('cafeqr-clarity-script')) {
+  if (!adsBlocked && clarityId && CLARITY_ID_PATTERN.test(clarityId) && !document.getElementById('cafeqr-clarity-script')) {
     if (!window.clarity) {
       const q: unknown[] = [];
       window.clarity = Object.assign(
@@ -86,7 +107,7 @@ export function initAnalytics(): void {
     document.head.appendChild(script);
   }
 
-  if (metaPixelId && META_PIXEL_ID_PATTERN.test(metaPixelId) && !document.getElementById('cafeqr-meta-pixel-script')) {
+  if (!adsBlocked && metaPixelId && META_PIXEL_ID_PATTERN.test(metaPixelId) && !document.getElementById('cafeqr-meta-pixel-script')) {
     if (!window.fbq) {
       const fbqStub: FbqFn = function (...args: unknown[]) {
         if (fbqStub.callMethod) {
