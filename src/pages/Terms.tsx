@@ -149,7 +149,7 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
 
           {/* Contact footer inside card */}
           <div className="pt-6 border-t border-zinc-100 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-zinc-500">
-            <p>For legal inquiries: <a href="mailto:pnriyas50@gmail.com" className="text-primary font-bold hover:underline">pnriyas50@gmail.com</a></p>
+            <p>For legal inquiries: <a href="mailto:support@cafeqr.in" className="text-primary font-bold hover:underline">support@cafeqr.in</a></p>
             <p>© {new Date().getFullYear()} CafeQR LLP · A SharpINtell Company. All rights reserved.</p>
           </div>
         </div>
