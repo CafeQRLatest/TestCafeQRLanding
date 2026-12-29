@@ -269,14 +269,14 @@ function App() {
       {/* Navigation */}
       <nav className="sticky top-0 left-0 right-0 z-50 bg-white/75 backdrop-blur-2xl border-b border-white/40 shadow-[0_4px_30px_rgba(0,0,0,0.02)]">
         <div className="flex justify-between items-center p-4 lg:px-8">
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex items-center gap-2">
             <picture>
               <source srcSet="/logo-sm.webp" type="image/webp" />
-              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={40} height={39} className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-md" />
+              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={36} height={36} className="w-9 h-9 object-contain rounded-md" />
             </picture>
-            <div className="flex flex-col leading-none">
-              <span className="text-lg sm:text-[21px] font-extrabold tracking-tight text-zinc-900">CafeQR</span>
-              <span className="text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.2em] text-[#EA580C] mt-[3px]">
+            <div className="flex flex-col leading-none text-left">
+              <span className="text-[20px] font-extrabold tracking-[-0.03em] text-[#0F172A]">CafeQR</span>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C2410C] mt-[2px]">
                 POS &amp; ERP
               </span>
             </div>
@@ -363,10 +363,11 @@ function App() {
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="mb-6 px-4 py-1.5 bg-white/70 backdrop-blur-md border border-white/50 shadow-sm rounded-full text-xs font-bold uppercase tracking-wider text-primary flex items-center gap-1.5"
+            className="mb-6 px-3.5 sm:px-4 py-1.5 bg-white/90 backdrop-blur-md border border-orange-200/80 shadow-sm rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wide sm:tracking-wider text-[#C2410C] flex items-center gap-1.5"
           >
-            <Sparkles className="w-3.5 h-3.5 text-primary fill-primary" />
-            <span>Billing, QR Menu &amp; Delivery — Cafes, Bakeries &amp; Retail</span>
+            <Sparkles className="w-3.5 h-3.5 text-primary fill-primary shrink-0" />
+            <span className="sm:hidden">POS, QR Menu &amp; Delivery</span>
+            <span className="hidden sm:inline">Billing, QR Menu &amp; Delivery — Cafes, Bakeries &amp; Retail</span>
           </motion.div>
 
           <motion.h1

@@ -842,11 +842,11 @@ function generateCustomPageHtml(item, isCity) {
       top: 0;
       z-index: 50;
     }
-    .cqr-brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #0F172A; }
-    .cqr-brand img { width: 36px; height: 35px; object-fit: contain; border-radius: 6px; }
+    .cqr-brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #0F172A; }
+    .cqr-brand img { width: 36px; height: 36px; object-fit: contain; border-radius: 6px; }
     .cqr-brand-text { display: flex; flex-direction: column; line-height: 1; text-align: left; }
     .cqr-brand-text strong { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; color: #0F172A; }
-    .cqr-brand-text span { font-size: 0.56rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #EA580C; margin-top: 3px; }
+    .cqr-brand-text span { font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; color: #C2410C; margin-top: 2px; }
     .cqr-nav-right { display: flex; align-items: center; gap: 0.6rem; }
     .cqr-ghost { border: 1px solid var(--zinc-200); background: #fff; color: var(--zinc-900); padding: 0.5rem 0.95rem; border-radius: 9999px; font-weight: 700; font-size: 0.82rem; text-decoration: none; }
     @media (max-width: 520px) { .cqr-ghost { display: none; } }
@@ -1121,7 +1121,7 @@ function generateCustomPageHtml(item, isCity) {
 
   <header class="cqr-header">
     <a href="https://www.cafeqr.in/" class="cqr-brand">
-      <img src="/logo.png" alt="CafeQR POS & ERP Logo" width="34" height="33">
+      <img src="/logo.png" alt="CafeQR POS & ERP Logo" width="36" height="36">
       <div class="cqr-brand-text"><strong>CafeQR</strong><span>POS &amp; ERP</span></div>
     </a>
     <div class="cqr-nav-right">
@@ -1178,11 +1178,11 @@ function generateCustomPageHtml(item, isCity) {
         <p>${item.showcaseDesc || 'No generic templates or slow legacy software. CafeQR is calibrated for fast counter turnover, instant Bluetooth printing, and zero internet downtime.'}</p>
         <ul class="feature-check-list">
           ${(item.showcaseBullets || [
-            '✓ 2-second wireless ESC/POS Bluetooth printing',
-            '✓ Dynamic UPI QR code generated on every bill',
-            '✓ 100% offline billing safeguard during network drops',
-            '✓ Zero commissions on your branded delivery website'
-          ]).map(b => `<li>${b}</li>`).join('\n          ')}
+      '✓ 2-second wireless ESC/POS Bluetooth printing',
+      '✓ Dynamic UPI QR code generated on every bill',
+      '✓ 100% offline billing safeguard during network drops',
+      '✓ Zero commissions on your branded delivery website'
+    ]).map(b => `<li>${b}</li>`).join('\n          ')}
         </ul>
       </div>
     </div>
@@ -1210,11 +1210,11 @@ function generateCustomPageHtml(item, isCity) {
           </thead>
           <tbody>
             ${(item.comparison || [
-              { feature: 'Upfront Hardware Setup', cafeqr: '₹4,999 (Bluetooth Printer Included)', legacy: '₹25,000 – ₹45,000 proprietary machines' },
-              { feature: 'Delivery Commission Cut', cafeqr: '0% Commission (Free Direct Store)', legacy: '28% – 33% (Swiggy / Zomato)' },
-              { feature: 'Offline Counter Billing', cafeqr: '100% Offline Safeguard', legacy: 'Freezes when Wi-Fi drops' },
-              { feature: 'Onboarding & Menu Setup', cafeqr: '10 Minutes via WhatsApp', legacy: '3 to 7 days manual configuration' }
-            ]).map(r => `
+      { feature: 'Upfront Hardware Setup', cafeqr: '₹4,999 (Bluetooth Printer Included)', legacy: '₹25,000 – ₹45,000 proprietary machines' },
+      { feature: 'Delivery Commission Cut', cafeqr: '0% Commission (Free Direct Store)', legacy: '28% – 33% (Swiggy / Zomato)' },
+      { feature: 'Offline Counter Billing', cafeqr: '100% Offline Safeguard', legacy: 'Freezes when Wi-Fi drops' },
+      { feature: 'Onboarding & Menu Setup', cafeqr: '10 Minutes via WhatsApp', legacy: '3 to 7 days manual configuration' }
+    ]).map(r => `
             <tr>
               <td><strong>${r.feature}</strong></td>
               <td>${r.cafeqr}</td>
@@ -1314,7 +1314,7 @@ function generateCustomPageHtml(item, isCity) {
   <footer class="cqr-footer">
     <div class="cqr-footer-inner">
       <div class="cqr-brand">
-        <img src="/logo.png" alt="CafeQR POS & ERP Logo" width="34" height="33">
+        <img src="/logo.png" alt="CafeQR POS & ERP Logo" width="36" height="36">
         <div class="cqr-brand-text"><strong>CafeQR</strong><span>POS &amp; ERP</span></div>
       </div>
       <div class="cqr-footer-socials" aria-label="CafeQR social media profiles">

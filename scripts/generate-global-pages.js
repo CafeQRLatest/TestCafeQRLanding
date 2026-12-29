@@ -149,11 +149,11 @@ function renderPageShell({
       justify-content: space-between;
       gap: 1rem;
     }
-    .cqr-brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; color: #0F172A; }
-    .cqr-brand img { height: 36px; width: 37px; object-fit: contain; border-radius: 6px; }
+    .cqr-brand { display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; color: #0F172A; }
+    .cqr-brand img { height: 36px; width: 36px; object-fit: contain; border-radius: 6px; }
     .cqr-brand-text { display: flex; flex-direction: column; line-height: 1; text-align: left; }
     .cqr-brand-text strong { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.03em; color: #0F172A; }
-    .cqr-brand-text span { font-size: 0.56rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: #EA580C; margin-top: 3px; }
+    .cqr-brand-text span { font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; color: #C2410C; margin-top: 2px; }
     .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
     .btn-header {
       background: var(--cta);
@@ -186,7 +186,7 @@ function renderPageShell({
     .badge {
       display: inline-block;
       background: #FFF7ED;
-      color: #EA580C;
+      color: #C2410C;
       border: 1px solid #FED7AA;
       font-size: 0.72rem;
       font-weight: 800;
@@ -345,7 +345,7 @@ function renderPageShell({
 <body>
   <header class="cqr-header">
     <a href="https://www.cafeqr.in/" class="cqr-brand">
-      <img src="/logo.png" alt="CafeQR POS & ERP Logo">
+      <img src="/logo.png" alt="CafeQR POS & ERP Logo" width="36" height="36">
       <div class="cqr-brand-text"><strong>CafeQR</strong><span>POS &amp; ERP</span></div>
     </a>
     <div class="nav-actions">
@@ -423,7 +423,7 @@ function renderPageShell({
   <footer class="cqr-footer">
     <div class="cqr-footer-inner">
       <div class="cqr-brand">
-        <img src="/logo.png" alt="CafeQR POS & ERP Logo">
+        <img src="/logo.png" alt="CafeQR POS & ERP Logo" width="36" height="36">
         <div class="cqr-brand-text"><strong>CafeQR</strong><span>POS &amp; ERP</span></div>
       </div>
       <div class="cqr-footer-socials" aria-label="CafeQR social media profiles">
@@ -959,7 +959,7 @@ function buildTools() {
                 <input id="calc-aov" type="number" min="1" max="100000" value="450" style="padding:0.75rem; border:1px solid #CBD5E1; border-radius:10px; font-size:0.95rem; font-weight:700;">
               </label>
               <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">
-                Marketplace Commission Cut (%): <span id="calc-pct-lbl" style="color:#EA580C;">30%</span>
+                Marketplace Commission Cut (%): <span id="calc-pct-lbl" style="color:#C2410C;">30%</span>
                 <input id="calc-pct" type="range" min="15" max="40" value="30" style="accent-color:#F97316;">
               </label>
               <label style="display:grid; gap:0.35rem; font-weight:700; font-size:0.9rem;">

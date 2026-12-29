@@ -256,14 +256,14 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
         {/* Sub-footer with safe clearance on right for FloatingWhatsApp FAB */}
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-7 sm:pr-56 text-xs text-zinc-500">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <picture>
                 <source srcSet="/logo-sm.webp" type="image/webp" />
-                <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={30} height={29} className="w-[30px] h-[29px] object-contain rounded-md" />
+                <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={32} height={32} className="w-8 h-8 object-contain rounded-md" />
               </picture>
-              <div className="flex flex-col leading-none">
-                <span className="font-extrabold tracking-tight text-zinc-900 text-[15px]">CafeQR</span>
-                <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#EA580C] mt-[3px]">
+              <div className="flex flex-col leading-none text-left">
+                <span className="font-extrabold tracking-[-0.03em] text-[#0F172A] text-[18px]">CafeQR</span>
+                <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#C2410C] mt-[2px]">
                   POS &amp; ERP
                 </span>
               </div>

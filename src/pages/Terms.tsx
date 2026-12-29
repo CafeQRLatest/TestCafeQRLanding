@@ -17,14 +17,14 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
           >
             <ArrowLeft className="w-4 h-4" /> Back to Home
           </button>
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <picture>
               <source srcSet="/logo-sm.webp" type="image/webp" />
-              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={34} height={33} className="w-[34px] h-[33px] object-contain rounded-md" />
+              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={32} height={32} className="w-8 h-8 object-contain rounded-md" />
             </picture>
-            <div className="flex flex-col leading-none">
-              <span className="text-[17px] font-extrabold tracking-tight text-zinc-900">CafeQR</span>
-              <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#EA580C] mt-[3px]">
+            <div className="flex flex-col leading-none text-left">
+              <span className="text-[18px] font-extrabold tracking-[-0.03em] text-[#0F172A]">CafeQR</span>
+              <span className="text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[#C2410C] mt-[2px]">
                 POS &amp; ERP
               </span>
             </div>
