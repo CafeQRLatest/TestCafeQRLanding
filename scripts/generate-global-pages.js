@@ -960,6 +960,7 @@ function buildTools() {
                 <a href="/#pricing" class="btn-header" style="flex:1; text-align:center; padding:0.85rem;">Stop Losing Margin &rarr;</a>
                 <button id="copy-roi-btn" type="button" style="background:#334155; color:#fff; border:none; border-radius:8px; padding:0.85rem 1rem; font-weight:700; cursor:pointer;">Copy Summary</button>
               </div>
+              <a id="wa-roi-link" href="https://wa.me/917012120844?text=Hi%20CafeQR!%20I%20ran%20the%20Commission%20Savings%20Calculator%20and%20want%20to%20launch%200%25%20direct%20ordering." target="_blank" rel="noopener noreferrer" style="display:block; text-align:center; background:#15803D; color:#fff; border-radius:8px; padding:0.78rem 1rem; font-weight:800; font-size:0.88rem; text-decoration:none;">Send This Savings Report to My WhatsApp &rarr;</a>
             </div>
           </div>
         </div>
@@ -994,6 +995,11 @@ function buildTools() {
               document.getElementById('out-saved').textContent = fmt(annualSaved, code, sym);
               document.getElementById('out-monthly').textContent = fmt(monthlySaved, code, sym) + '/mo';
               document.getElementById('out-cost').textContent = code === 'INR' ? '₹2,499/yr' : '$' + planPrice + ' USD/yr';
+              const waEl = document.getElementById('wa-roi-link');
+              if (waEl) {
+                const waText = 'Hi CafeQR! My Commission Calculator showed ' + fmt(annualFee, code, sym) + '/yr paid to apps — I can save ' + fmt(annualSaved, code, sym) + '/yr with 0% direct ordering. Please share a live demo!';
+                waEl.href = 'https://wa.me/917012120844?text=' + encodeURIComponent(waText);
+              }
             }
 
             curEl.addEventListener('change', () => {

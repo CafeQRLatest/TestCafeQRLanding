@@ -222,6 +222,21 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
                 <span>Thrissur, Kerala, India</span>
               </li>
               <li>
+                <a href="/about/" className="text-zinc-600 hover:text-primary transition-colors block">
+                  About CafeQR
+                </a>
+              </li>
+              <li>
+                <a href="/partners/" className="text-zinc-600 hover:text-primary transition-colors block">
+                  Dealer &amp; Partner Program
+                </a>
+              </li>
+              <li>
+                <a href="/privacy-policy/" className="text-zinc-600 hover:text-primary transition-colors block">
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
                 <a
                   href="#terms"
                   onClick={(e) => {
@@ -244,9 +259,14 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
             <div className="flex items-center gap-2.5">
               <picture>
                 <source srcSet="/logo-sm.webp" type="image/webp" />
-                <img src="/logo.png" alt="Cafe QR Logo" width={28} height={27} className="w-7 h-7 object-contain rounded-md" />
+                <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={28} height={27} className="w-7 h-7 object-contain rounded-md" />
               </picture>
-              <span className="font-bold text-zinc-800 text-sm">Cafe QR POS System</span>
+              <div className="flex items-center gap-1.5">
+                <span className="font-extrabold text-zinc-900 text-sm">CafeQR</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded-full">
+                  POS &amp; ERP
+                </span>
+              </div>
             </div>
             <div className="flex items-center gap-2" aria-label="CafeQR social media profiles">
               {SOCIAL_LINKS.map((social) => (
@@ -266,7 +286,7 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-zinc-600 text-left sm:text-right">
-            <span>© {new Date().getFullYear()} Cafe QR. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} CafeQR LLP · A SharpINtell Company</span>
             <span className="text-zinc-400 hidden sm:inline" aria-hidden="true">•</span>
             <span className="text-zinc-600">Built for Hospitality &amp; Retail Worldwide</span>
           </div>

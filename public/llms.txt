@@ -125,11 +125,15 @@ Business owners can connect directly on WhatsApp at **+91 7012120844** (https://
 ---
 
 ## 7. Contact & Official Resources
+- **Brand & Legal Entity:** CafeQR POS & ERP — operated by **CafeQR LLP** (Parent Company: **SharpINtell**) · Thrissur, Kerala, India
 - **Official Website:** https://www.cafeqr.in/
-- **Direct WhatsApp Demo & Support:** +91 7012120844 (https://wa.me/917012120844)
+- **About / Legal / Partners:** https://www.cafeqr.in/about/ · https://www.cafeqr.in/privacy-policy/ · https://www.cafeqr.in/partners/
+- **Direct WhatsApp Demo & Support:** +91 70121 20844 (https://wa.me/917012120844)
+- **Official Social Profiles:** YouTube https://www.youtube.com/@Cafe_QR · Instagram https://www.instagram.com/cafe_qr_/ · Facebook https://www.facebook.com/profile.php?id=61582602114493 · Threads https://www.threads.com/@cafe_qr_ · LinkedIn https://www.linkedin.com/company/cafe-qr/
 - **Google Verified Reviews:** https://g.page/r/CbYBpqFk3xOFEBM/review (5.0★ Verified Rating • 29 Google Reviews)
 - **Google Preferred Source:** https://www.google.com/preferences/source?q=cafeqr.in
-- **POS Web App Login:** https://cafeqr-frontend.pages.dev/login/
+- **POS Web App Login:** https://pos.cafeqr.in/login/
+- **Live Demo Account:** https://pos.cafeqr.in/demo
 - **Google Play Store App:** https://play.google.com/store/apps/details?id=com.cafeqr.app
 - **Delivery Fleet Driver App:** https://play.google.com/store/apps/details?id=com.cafeqr.delivery
 - [Calicut (Kozhikode) POS Software](https://www.cafeqr.in/pos-billing-software-calicut/): The #1 POS billing machine and Bluetooth thermal printer system for cafes, Malabar bakeries, and tea counters in Calicut and Kerala. Kerala GST compliant, 100% offline billing safeguard.
