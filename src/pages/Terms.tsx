@@ -20,11 +20,11 @@ export default function Terms({ onBack, posLoginUrl }: TermsProps) {
           <div className="flex items-center gap-2.5">
             <picture>
               <source srcSet="/logo-sm.webp" type="image/webp" />
-              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={32} height={31} className="w-8 h-8 object-contain rounded-md" />
+              <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={34} height={33} className="w-[34px] h-[33px] object-contain rounded-md" />
             </picture>
-            <div className="flex items-center gap-1.5">
-              <span className="text-base font-extrabold tracking-tight text-zinc-900">CafeQR</span>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200 px-2 py-0.5 rounded-full">
+            <div className="flex flex-col leading-none">
+              <span className="text-[17px] font-extrabold tracking-tight text-zinc-900">CafeQR</span>
+              <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#EA580C] mt-[3px]">
                 POS &amp; ERP
               </span>
             </div>

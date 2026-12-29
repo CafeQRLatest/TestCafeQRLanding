@@ -259,11 +259,11 @@ export default function SiteFooter({ posLoginUrl, onOpenTerms }: SiteFooterProps
             <div className="flex items-center gap-2.5">
               <picture>
                 <source srcSet="/logo-sm.webp" type="image/webp" />
-                <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={28} height={27} className="w-7 h-7 object-contain rounded-md" />
+                <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={30} height={29} className="w-[30px] h-[29px] object-contain rounded-md" />
               </picture>
-              <div className="flex items-center gap-1.5">
-                <span className="font-extrabold text-zinc-900 text-sm">CafeQR</span>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200 px-1.5 py-0.5 rounded-full">
+              <div className="flex flex-col leading-none">
+                <span className="font-extrabold tracking-tight text-zinc-900 text-[15px]">CafeQR</span>
+                <span className="text-[8.5px] font-bold uppercase tracking-[0.2em] text-[#EA580C] mt-[3px]">
                   POS &amp; ERP
                 </span>
               </div>

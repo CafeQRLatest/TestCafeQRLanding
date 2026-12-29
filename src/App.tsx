@@ -274,9 +274,9 @@ function App() {
               <source srcSet="/logo-sm.webp" type="image/webp" />
               <img src="/logo.png" alt="CafeQR POS & ERP Logo" width={40} height={39} className="w-9 h-9 sm:w-10 sm:h-10 object-contain rounded-md" />
             </picture>
-            <div className="flex items-center gap-1.5">
-              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-900">CafeQR</span>
-              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-zinc-600 bg-zinc-100 border border-zinc-200/90 px-2 py-0.5 rounded-full">
+            <div className="flex flex-col leading-none">
+              <span className="text-lg sm:text-[21px] font-extrabold tracking-tight text-zinc-900">CafeQR</span>
+              <span className="text-[9px] sm:text-[9.5px] font-bold uppercase tracking-[0.2em] text-[#EA580C] mt-[3px]">
                 POS &amp; ERP
               </span>
             </div>
